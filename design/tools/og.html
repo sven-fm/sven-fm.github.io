@@ -16,9 +16,9 @@
   .og__meter { position: absolute; top: 0; right: 0; width: 6px; height: 100%; background: var(--signal); }
   .og__word { font: var(--w-bold) 26px / 1 var(--font-display); letter-spacing: var(--tr-heading); color: var(--ink); }
   .og__name { font: var(--w-black) 112px / var(--lh-name) var(--font-display); letter-spacing: var(--tr-display); }
-  .og__page { background: var(--page); color: var(--ink); padding: 64px 56px 48px; display: flex; flex-direction: column; justify-content: space-between; }
+  .og__page { background: var(--page); color: var(--ink); padding: 48px 56px 44px; display: flex; flex-direction: column; justify-content: space-between; } /* title baseline sits on the name baseline */
+  .og__top { display: flex; justify-content: space-between; align-items: center; }
   .og__title { font: var(--w-black) 76px / var(--lh-display) var(--font-display); letter-spacing: var(--tr-display); }
-  .og__foot { display: flex; justify-content: space-between; align-items: center; font-size: 24px; color: var(--ink-2); }
   .og__cta { background: var(--signal); color: var(--on-signal); font: var(--w-bold) 26px / 1 var(--font-display); padding: 20px 28px; }
 </style>
 </head>
@@ -31,9 +31,8 @@
     <p class="og__name">Sven<br>Ahrens</p>
   </div>
   <div class="og__page">
-    <p class="og__word">sven.fm</p>
+    <div class="og__top"><p class="og__word">sven.fm</p><span class="og__cta">Book a call</span></div>
     <p class="og__title">Fractional Chief Growth Officer &amp; COO</p>
-    <div class="og__foot"><span>Spotify, Yousician, Bain</span><span class="og__cta">Book a call</span></div>
   </div>
 </div>
 </body>

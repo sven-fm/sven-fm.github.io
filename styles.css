@@ -192,6 +192,9 @@
   --dur-fade: 520ms;     /* portrait exit opacity */
   --dur-weight: 560ms;   /* readout weight flow */
   --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-in-out: cubic-bezier(0.45, 0, 0.55, 1);
+  --dur-nudge: 1800ms;   /* Get in touch arrow, one slow breath */
+  --nudge: 6px;          /* how far it travels */
   /* Spring with ~5% overshoot, settles by 62% of the duration */
   --ease-spring: linear(0, 0.2 6%, 0.56 15%, 0.88 26%, 1.04 38%, 1.05 46%, 1.01 62%, 1);
   --press-scale: 0.97;
@@ -309,27 +312,28 @@ html:not(.js) .theme-toggle { display: none; }
 }
 .site[data-sec]:not([data-sec="0"]) .portrait { opacity: 0; transform: translateX(var(--portrait-exit)); }
 
-/* Progress meter on the panel's right edge: fills one quarter per section */
+/* Progress meter on the panel's right edge: fills one fifth per section */
 .panel__pin > .meter {
   position: absolute; top: 0; right: 0; z-index: 2;
   width: var(--meter-w); height: 100%;
   background: var(--signal);
-  transform: scaleY(0.25); transform-origin: 50% 0;
+  transform: scaleY(0.2); transform-origin: 50% 0;
   transition: transform var(--dur-reel) var(--ease-spring);
 }
-.site[data-sec="1"] .meter { transform: scaleY(0.5); }
-.site[data-sec="2"] .meter { transform: scaleY(0.75); }
-.site[data-sec="3"] .meter { transform: scaleY(1); }
+.site[data-sec="1"] .meter { transform: scaleY(0.4); }
+.site[data-sec="2"] .meter { transform: scaleY(0.6); }
+.site[data-sec="3"] .meter { transform: scaleY(0.8); }
+.site[data-sec="4"] .meter { transform: scaleY(1); }
 
-/* Readout: a vertical reel of four figures, one per section */
+/* Readout: a vertical reel of five items, one per section; the last points at the CTA */
 .readout { flex: 1; display: flex; align-items: flex-end; min-height: 0; }
 .readout__win { position: relative; width: 100%; height: var(--readout-win); overflow: hidden; container-type: inline-size; }
 .readout__reel {
-  display: flex; flex-direction: column; height: 400%;
+  display: flex; flex-direction: column; height: 500%;
   transition: transform var(--dur-reel) var(--ease-spring);
 }
 .readout__item {
-  flex: 0 0 25%;
+  flex: 0 0 20%;
   display: flex; flex-direction: column; justify-content: flex-end;
   font-weight: var(--w-light); opacity: var(--o-dim);
   transition: font-weight var(--dur-weight) var(--ease-out), opacity var(--dur-dim) var(--ease-out);
@@ -348,10 +352,20 @@ html:not(.js) .theme-toggle { display: none; }
 .site[data-sec="0"] .readout__item:nth-child(1),
 .site[data-sec="1"] .readout__item:nth-child(2),
 .site[data-sec="2"] .readout__item:nth-child(3),
-.site[data-sec="3"] .readout__item:nth-child(4) { font-weight: var(--w-semibold); opacity: 1; }
-.site[data-sec="1"] .readout__reel { transform: translateY(-25%); }
-.site[data-sec="2"] .readout__reel { transform: translateY(-50%); }
-.site[data-sec="3"] .readout__reel { transform: translateY(-75%); }
+.site[data-sec="3"] .readout__item:nth-child(4),
+.site[data-sec="4"] .readout__item:nth-child(5) { font-weight: var(--w-semibold); opacity: 1; }
+.site[data-sec="1"] .readout__reel { transform: translateY(-20%); }
+.site[data-sec="2"] .readout__reel { transform: translateY(-40%); }
+.site[data-sec="3"] .readout__reel { transform: translateY(-60%); }
+.site[data-sec="4"] .readout__reel { transform: translateY(-80%); }
+
+/* Get in touch: an arrow that nudges toward Book a call, only while the contact section is in view */
+.nudge { display: block; flex: none; width: var(--s-4); height: var(--s-4); fill: none; stroke: var(--signal); stroke-width: var(--stroke); stroke-linecap: square; }
+.readout .nudge { margin: var(--s-2) 0 calc(var(--nudge) + var(--stroke)); } /* room for the bounce inside the window */
+@keyframes nudge-down { 50% { transform: translateY(var(--nudge)); } }
+@keyframes nudge-side { 50% { transform: translateX(var(--nudge)); } }
+.site[data-sec="4"] .nudge--down { animation: nudge-down var(--dur-nudge) var(--ease-in-out) infinite; }
+.site[data-sec="4"] .nudge--side { animation: nudge-side var(--dur-nudge) var(--ease-in-out) infinite; }
 
 /* Booking CTA: the only call to action. Panel + footer repeat. */
 .cta {
@@ -575,10 +589,10 @@ html:not(.js) .theme-toggle { display: none; }
   }
   html.js .site[data-bar] .ticker { transform: none; }
   .ticker__reel {
-    display: flex; flex-direction: column; height: 400%;
+    display: flex; flex-direction: column; height: 500%;
     transition: transform var(--dur-reel) var(--ease-spring);
   }
-  .ticker__item { flex: 0 0 25%; display: flex; align-items: center; gap: var(--s-2); padding: 0 var(--pad); }
+  .ticker__item { flex: 0 0 20%; display: flex; align-items: center; gap: var(--s-2); padding: 0 var(--pad); }
   /* Book a call waits in the bottom corner once the panel (and its CTA) has scrolled away */
   html.js .ticker-call {
     display: inline-flex; position: fixed; z-index: 11;
@@ -595,15 +609,18 @@ html:not(.js) .theme-toggle { display: none; }
   .ticker__meter {
     position: absolute; left: 0; right: 0; bottom: 0; height: var(--meter-w);
     background: var(--signal);
-    transform: scaleX(0.25); transform-origin: 0 50%;
+    transform: scaleX(0.2); transform-origin: 0 50%;
     transition: transform var(--dur-reel) var(--ease-spring);
   }
-  .site[data-sec="1"] .ticker__reel { transform: translateY(-25%); }
-  .site[data-sec="2"] .ticker__reel { transform: translateY(-50%); }
-  .site[data-sec="3"] .ticker__reel { transform: translateY(-75%); }
-  .site[data-sec="1"] .ticker__meter { transform: scaleX(0.5); }
-  .site[data-sec="2"] .ticker__meter { transform: scaleX(0.75); }
-  .site[data-sec="3"] .ticker__meter { transform: scaleX(1); }
+  .site[data-sec="1"] .ticker__reel { transform: translateY(-20%); }
+  .site[data-sec="2"] .ticker__reel { transform: translateY(-40%); }
+  .site[data-sec="3"] .ticker__reel { transform: translateY(-60%); }
+  .site[data-sec="4"] .ticker__reel { transform: translateY(-80%); }
+  .site[data-sec="1"] .ticker__meter { transform: scaleX(0.4); }
+  .site[data-sec="2"] .ticker__meter { transform: scaleX(0.6); }
+  .site[data-sec="3"] .ticker__meter { transform: scaleX(0.8); }
+  .site[data-sec="4"] .ticker__meter { transform: scaleX(1); }
+  .ticker .nudge { width: var(--s-3); height: var(--s-3); }
 
   /* Soft snap: sections settle just under the bar when a scroll ends near their start */
   html.js { scroll-snap-type: y proximity; }

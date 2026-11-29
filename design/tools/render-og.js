@@ -1,4 +1,4 @@
-// Renders design/tools/og.html to assets/og-c3.jpg (1200x630). Needs playwright and sharp installed.
+// Renders design/tools/og.html to assets/og-c3-v2.jpg (1200x630). Needs playwright and sharp installed.
 const path = require("path");
 const { chromium } = require("playwright");
 const sharp = require("sharp");
@@ -9,6 +9,6 @@ const sharp = require("sharp");
   await page.goto("file://" + path.join(root, "design/tools/og.html"));
   await page.evaluate(() => document.fonts.ready);
   const png = await page.screenshot({ type: "png" });
-  await sharp(png).jpeg({ quality: 86, mozjpeg: true }).toFile(path.join(root, "assets/og-c3.jpg"));
+  await sharp(png).jpeg({ quality: 86, mozjpeg: true }).toFile(path.join(root, "assets/og-c3-v2.jpg"));
   await browser.close();
 })();

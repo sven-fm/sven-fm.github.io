@@ -363,9 +363,7 @@ html:not(.js) .theme-toggle { display: none; }
 .nudge { display: block; flex: none; width: var(--s-4); height: var(--s-4); fill: none; stroke: var(--signal); stroke-width: var(--stroke); stroke-linecap: square; }
 .readout .nudge { margin: var(--s-2) 0 calc(var(--nudge) + var(--stroke)); } /* room for the bounce inside the window */
 @keyframes nudge-down { 50% { transform: translateY(var(--nudge)); } }
-@keyframes nudge-side { 50% { transform: translateX(var(--nudge)); } }
 .site[data-sec="4"] .nudge--down { animation: nudge-down var(--dur-nudge) var(--ease-in-out) infinite; }
-.site[data-sec="4"] .nudge--side { animation: nudge-side var(--dur-nudge) var(--ease-in-out) infinite; }
 
 /* Booking CTA: the only call to action. Panel + footer repeat. */
 .cta {

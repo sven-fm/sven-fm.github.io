@@ -293,7 +293,7 @@ h2{font-size:clamp(34px,4.4vw,60px);line-height:1.04;letter-spacing:-.03em;font-
 
 /* Steps */
 .step-list{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;list-style:none}
-.step-list li{border-top:1px solid var(--rule-strong);padding-top:24px}
+.step-list>li{border-top:1px solid var(--rule-strong);padding-top:24px}
 .step-list .n{font-family:var(--serif);font-size:44px;line-height:1}
 .step-list h3{margin-top:20px;font-size:24px;font-weight:600;letter-spacing:-.015em}
 .step-list p{margin-top:10px;color:var(--muted);max-width:36ch}
@@ -454,6 +454,177 @@ footer{background:var(--bg);padding:72px 0 40px;font-size:14px;color:var(--muted
   .facts{grid-template-columns:1fr}
   .faq summary{font-size:17px}
 }
+
+/* Scroll progress, one segment per section */
+.prog{position:fixed;inset:0 0 auto 0;height:3px;z-index:60;display:flex;gap:3px;pointer-events:none}
+.prog span{flex:1;background:rgba(128,140,135,.25);overflow:hidden}
+.prog i{display:block;height:100%;background:var(--accent-hover);transform-origin:0 50%;transform:scaleX(0)}
+html{scroll-snap-type:y proximity}
+main>section{scroll-snap-align:start}
+
+/* Rules: Mahnlauf with AI callouts */
+#regeln .sec-head{align-items:end}
+#regeln .seg{margin-top:28px}
+.ml{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,500px) minmax(0,1fr);gap:clamp(24px,2.6vw,44px)}
+.ml-side{position:relative;z-index:2}
+.ml-board{position:relative;z-index:1;background:var(--accent);border-radius:32px;padding:clamp(14px,2.4vw,32px);box-shadow:var(--shadow)}
+.ml-in{border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.07);border-radius:22px;padding:clamp(14px,2vw,26px)}
+.ml-case,.ml-run{background:var(--surface);color:var(--text);border-radius:18px}
+.ml-case{display:flex;align-items:center;gap:14px;padding:16px 18px}
+.ml-ico{flex:none;width:40px;height:40px;border-radius:11px;display:grid;place-items:center;background:var(--accent);color:#fff}
+.ml-case>div{flex:1;min-width:0}
+.ml-case b{display:block;font-size:16px}
+.ml-case small{display:block;color:var(--muted);font-size:14px}
+.ml-on{display:flex;align-items:center;gap:8px;font-weight:600;font-size:14px;color:var(--accent-ink)}
+.ml-on::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent-hover);box-shadow:0 0 0 4px var(--accent-soft)}
+.ml-stem{width:0;height:36px;margin:0 auto;border-left:2px dotted rgba(255,255,255,.6)}
+.ml-run{padding:18px 20px 6px}
+.ml-run-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding-bottom:8px}
+.ml-run-head b{font-size:17px}
+.ml-run-head span{font-size:14px;color:var(--muted)}
+.ml-rows{list-style:none;height:430px;overflow:hidden;-webkit-mask:linear-gradient(#000 80%,transparent);mask:linear-gradient(#000 80%,transparent)}
+.ml-row{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 10px;margin:0 -10px;border-top:1px solid var(--rule);border-radius:10px;transition:background-color .7s}
+.ml-row:first-child{border-top-color:transparent}
+.ml-row.is-new{background:linear-gradient(270deg,var(--accent-soft),transparent 80%)}
+.ml-row .ri{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;background:var(--inset);color:var(--text-2)}
+.ml-row b{display:block;font-size:15px;font-weight:600;line-height:1.3}
+.ml-row .rs{display:flex;align-items:center;gap:7px;font-size:13px;color:var(--muted);margin-top:2px}
+.ml-row .rs::before{content:"";flex:none;width:6px;height:6px;border-radius:50%;background:var(--muted)}
+.ml-row.is-new .rs{color:var(--text-2)}
+.ml-row.is-new .rs::before{background:var(--accent-hover);animation:blink 1s ease-in-out infinite}
+.ml-row.ok .ri{background:var(--accent-soft);color:var(--accent-ink)}
+.ml-row.ok .rs{color:var(--accent-ink)}
+.ml-row.ok .rs::before{background:var(--accent-hover)}
+.ml-row.ok .rc{color:var(--accent-ink)}
+.ml-row.gate .ri{background:var(--amber-soft);color:var(--amber)}
+.ml-row.gate .rs::before{background:var(--amber)}
+.ml-row .rc{font-size:14px;font-weight:600;white-space:nowrap}
+.ai{position:absolute;left:0;right:0;top:0;background:var(--surface);border:1px solid var(--rule);border-radius:18px;padding:16px 18px;box-shadow:0 18px 40px -26px rgba(15,26,23,.4);opacity:0;transition:opacity .5s,border-color .6s,box-shadow .6s}
+.ai.show{opacity:1}
+.ai.gone{opacity:0}
+.ai.fresh{border-color:var(--accent-hover);box-shadow:0 0 0 4px var(--accent-soft),0 18px 40px -26px rgba(15,26,23,.4)}
+.ai-top{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:12px;align-items:start}
+.ai-ico{width:36px;height:36px;border-radius:10px;background:var(--text);color:var(--bg);display:grid;place-items:center}
+.ai small{display:block;font-size:13px;color:var(--muted)}
+.ai b{display:block;font-size:15px;line-height:1.35;margin-top:1px}
+.ai-new{font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--accent-soft);color:var(--accent-ink);transition:opacity .4s}
+.ai:not(.fresh) .ai-new{opacity:0}
+.ai-so{margin-top:12px;padding-top:12px;border-top:1px dashed var(--rule);display:grid;grid-template-columns:18px minmax(0,1fr);gap:10px;color:var(--accent-ink)}
+.ai-so svg{margin-top:2px}
+.ai-so b{color:var(--accent-ink)}
+.ml-wires{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible;z-index:3}
+.ml-wires path{fill:none;stroke:var(--muted);stroke-width:1.6;stroke-dasharray:1.5 4.5;stroke-linecap:round}
+.ml-wires circle{fill:var(--accent-hover);stroke:var(--surface);stroke-width:2}
+.ml-note{margin:2px 0 6px 46px;padding:10px 12px;border-radius:12px;background:var(--accent-soft);font-size:13.5px;line-height:1.4;display:grid;gap:2px}
+.ml-note span{color:var(--text-2)}
+.ml-note b{color:var(--accent-ink);font-weight:600}
+.ml-foot{margin-top:40px;text-align:center;color:var(--muted);font-size:16px}
+@keyframes blink{50%{opacity:.3}}
+
+/* Integrations: systems, Recovio, your money */
+.fl{position:relative;display:grid;grid-template-columns:minmax(230px,290px) minmax(0,1fr) minmax(250px,310px);align-items:center;padding:clamp(24px,4vw,56px);border-radius:28px;background:var(--band-2);border:1px solid var(--band-rule)}
+.fl-cap{font-size:14px;color:var(--band-muted);margin-bottom:14px}
+.fl-src ul{list-style:none;display:grid;gap:10px}
+.fl-node{position:relative;z-index:1;display:flex;align-items:center;gap:12px;padding:11px 14px;border-radius:14px;background:var(--band);border:1px solid var(--band-rule);transition:border-color .35s,box-shadow .35s}
+.fl-node.hot{border-color:var(--mint);box-shadow:0 0 0 3px rgba(155,227,194,.18)}
+.fl-node i{flex:none;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:rgba(155,227,194,.12);color:var(--mint)}
+.fl-node div{min-width:0}
+.fl-node b{display:block;font-size:15px;line-height:1.3}
+.fl-node small{display:block;font-size:13px;color:var(--band-muted);line-height:1.35}
+.fl-hub{position:relative;z-index:1;justify-self:center;display:grid;justify-items:center;text-align:center;gap:2px;padding:0 16px}
+.fl-r{width:84px;height:84px;border-radius:24px;background:var(--accent);display:grid;place-items:center;box-shadow:0 0 0 10px rgba(255,255,255,.04);transition:box-shadow .4s,transform .4s;margin-bottom:12px}
+.fl-r.hot{box-shadow:0 0 0 14px rgba(155,227,194,.16);transform:scale(1.05)}
+.fl-hub b{font-size:17px}
+.fl-hub small{font-size:14px;color:var(--band-muted)}
+.fl-money{position:relative;z-index:1;display:flex;gap:16px;align-items:center;padding:22px;border-radius:20px;background:var(--surface);color:var(--text);border:2px solid var(--accent);transition:box-shadow .5s}
+.fl-money.hot{box-shadow:0 0 0 7px rgba(155,227,194,.28)}
+.fl-money>i{flex:none;width:52px;height:52px;border-radius:14px;background:var(--accent);color:#fff;display:grid;place-items:center;font-style:normal;font-size:22px;font-weight:600}
+.fl-money span{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-weight:600;font-size:15px}
+.fl-plus{font-style:normal;font-size:12.5px;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--accent-soft);color:var(--accent-ink)}
+.fl-plus.pop{animation:pop .5s ease-out}
+.fl-money b{display:block;font-size:clamp(24px,2.4vw,32px);font-weight:600;letter-spacing:-.02em;color:var(--accent-ink);line-height:1.2;margin-top:2px;white-space:nowrap}
+.fl-money small{color:var(--muted);font-size:14px}
+.fl-wires{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.fl-wires .base{fill:none;stroke:rgba(255,255,255,.16);stroke-width:1.5}
+.fl-wires .pulse{fill:none;stroke:var(--mint);stroke-width:3;stroke-linecap:round}
+.fl-notes{margin-top:28px;display:grid;grid-template-columns:1fr 1fr;gap:16px 48px;color:var(--band-muted);font-size:16px}
+@keyframes pop{0%{transform:scale(.7);opacity:0}60%{transform:scale(1.08);opacity:1}100%{transform:none}}
+
+/* Steps: three small interactive widgets */
+.steps-sec{background:var(--band);color:var(--band-text)}
+.steps-sec .sec-head p{color:var(--band-muted)}
+.steps-sec .step-list{grid-template-rows:auto auto auto auto;row-gap:0;column-gap:32px}
+.steps-sec .step-list>li{display:grid;grid-row:span 4;grid-template-rows:subgrid;position:relative;border-top:0;padding-top:0}
+.steps-sec .step-list .n{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;border:1.5px solid var(--mint-2);font-family:var(--sans);font-size:19px;font-weight:600;color:var(--mint)}
+.steps-sec .step-list>li:last-child .n{background:var(--mint);border-color:var(--mint);color:#0F1A17}
+.steps-sec .step-list>li:not(:last-child)::after{content:"";position:absolute;top:26px;left:68px;right:-16px;height:1px;background:var(--band-rule)}
+.steps-sec .step-list p{color:var(--band-muted)}
+.w{margin-top:28px;align-self:start;background:var(--surface);color:var(--text);border-radius:18px;padding:20px;font-size:14px;box-shadow:0 24px 50px -30px rgba(0,0,0,.6)}
+.w-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}
+.w-head b{font-size:16px}
+.w-head>span{color:var(--muted)}
+.w-live{display:flex;align-items:center;gap:7px;font-size:13px}
+.w-live i{width:7px;height:7px;border-radius:50%;background:var(--accent-hover);animation:blink 1.6s ease-in-out infinite}
+.w-opts{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+.w-opts button{font-size:13px;font-weight:600;padding:6px 11px;border-radius:9px;background:var(--inset);color:var(--muted);border:1.5px solid transparent;transition:background-color .2s,color .2s,border-color .2s}
+.w-opts button[aria-pressed="true"]{background:var(--accent-soft);color:var(--accent-ink);border-color:var(--accent)}
+.ch button[aria-pressed="true"]{border-color:transparent}
+.ch button::before{content:"+ "}
+.ch button[aria-pressed="true"]::before{content:"✓ "}
+.w-opts button.nope{animation:nope .35s}
+@media (hover:hover) and (pointer:fine){.w-opts button:hover{color:var(--text)}}
+.imp-file{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:14px;border:1.5px dashed var(--rule);border-radius:12px}
+.imp-ico{min-width:40px;height:40px;padding:0 6px;border-radius:9px;background:var(--accent-soft);color:var(--accent-ink);display:grid;place-items:center;font-size:11px;font-weight:700;letter-spacing:.02em}
+.imp-name{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:500}
+.imp-bar{display:block;height:5px;border-radius:9px;background:var(--inset);margin-top:8px;overflow:hidden}
+.imp-bar i{display:block;height:100%;width:100%;background:var(--accent);border-radius:inherit}
+.imp-bar.flow i{width:35%;animation:stream 1.3s linear infinite}
+.imp-n{white-space:nowrap}
+.tone{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;font-size:13px;color:var(--muted)}
+.tone input{-webkit-appearance:none;appearance:none;width:100%;height:4px;border-radius:9px;background:linear-gradient(90deg,var(--accent) var(--v,45%),var(--rule) var(--v,45%));cursor:pointer}
+.tone input::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;border-radius:50%;background:var(--surface);border:2.5px solid var(--accent)}
+.tone input::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--surface);border:2.5px solid var(--accent)}
+.gate{display:flex;align-items:center;gap:10px;margin-top:16px;padding-top:14px;border-top:1px solid var(--rule);font-weight:500}
+.gate em{font-style:normal;font-size:12.5px;color:var(--muted);margin-left:auto}
+.sw{flex:none;width:40px;height:24px;border-radius:999px;background:var(--accent);position:relative}
+.sw::after{content:"";position:absolute;top:3px;right:3px;width:18px;height:18px;border-radius:50%;background:#fff}
+.w-pay ul{list-style:none}
+.w-pay li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:9px 0;border-top:1px solid var(--rule);transition:opacity .5s}
+.w-pay li:first-child{border-top:0}
+.w-pay li span:first-child{color:var(--muted);font-size:13px}
+.w-pay li span:nth-child(2){overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:500}
+.w-pay li b{color:var(--accent-ink);font-weight:600}
+.w-pay li.paid{opacity:.45}
+.pay-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:8px;padding-top:12px;border-top:1px solid var(--rule)}
+.pay-foot small{display:block;color:var(--muted);font-size:12.5px}
+.pay-foot b{font-size:22px;font-weight:600;letter-spacing:-.01em}
+.pay-btn{flex:none;background:var(--accent);color:#fff;border-radius:9px;padding:9px 14px;font-weight:600;font-size:13.5px;transition:background-color .2s,color .2s}
+.pay-btn:disabled{background:var(--accent-soft);color:var(--accent-ink);cursor:default}
+@media (hover:hover) and (pointer:fine){.pay-btn:not(:disabled):hover{background:var(--accent-hover)}}
+@keyframes stream{from{transform:translateX(-100%)}to{transform:translateX(300%)}}
+@keyframes nope{25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
+
+@media (max-width:1060px){
+  .ml{grid-template-columns:minmax(0,560px);justify-content:center}
+  .ml-side,.ml-wires{display:none}
+  .ml-rows{height:520px}
+  .fl{grid-template-columns:1fr;gap:44px;justify-items:stretch}
+  .fl-src ul{grid-template-columns:1fr 1fr}
+  .fl-out{justify-self:center;width:min(100%,380px)}
+  .fl-notes{grid-template-columns:1fr}
+  .steps-sec .step-list{grid-template-columns:1fr;grid-template-rows:none;row-gap:56px}
+  .steps-sec .step-list>li{grid-row:auto;grid-template-rows:none;display:block}
+  .steps-sec .step-list>li::after{display:none}
+  .steps-sec .w{max-width:440px}
+}
+@media (max-width:560px){
+  .fl-src ul{grid-template-columns:1fr}
+  .ml-case{padding:14px}
+  .ml-run{padding:16px 14px 6px}
+  .ml-note{margin-left:0}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-snap-type:none}}
+
 </style>
 </head>
 <body>
@@ -614,28 +785,39 @@ footer{background:var(--bg);padding:72px 0 40px;font-size:14px;color:var(--muted
   </div>
 </section>
 
-<section class="sec on-surface">
-  <div class="wrap control-grid">
-    <div>
-      <h2>Sie legen die Regeln fest.</h2>
-      <p>Sie bestimmen Ton, Kanäle, Fristen und Freigaben. Die KI hält sich daran und verfolgt jeden Fall. Braucht ein Fall eine Entscheidung, meldet sie sich bei Ihnen. Den Schritt vor Gericht geben immer Sie frei.</p>
-      <div class="seg" role="group" aria-label="Mahnprofil wählen">
+<section class="sec on-surface" id="regeln">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <h2>Sie legen die Regeln fest.</h2>
+        <div class="seg" role="group" aria-label="Mahnprofil wählen">
         <button type="button" aria-pressed="false" data-p="0">Behutsam</button>
         <button type="button" aria-pressed="true" data-p="1">Ausgewogen</button>
         <button type="button" aria-pressed="false" data-p="2">Konsequent</button>
       </div>
-    </div>
-    <div class="case">
-      <div class="case-head">
-        <div><b>Hoffmann Bau GmbH</b><small class="num">RE-2026-0142, 4.820,00&nbsp;€</small></div>
-        <span class="pill pill-g">Aktiv</span>
       </div>
-      <ol class="flow" id="flow"></ol>
-      <div class="case-foot">
-        <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><circle cx="9" cy="6" r="3" stroke="currentColor" stroke-width="1.4"/><path d="M3 16c.8-3 3.3-4.5 6-4.5s5.2 1.5 6 4.5" stroke="currentColor" stroke-width="1.4"/></svg>
-        <span>Ihren Ablauf richten wir in einem Call von 30 Minuten mit Ihnen ein.</span>
-      </div>
+      <p>Sie bestimmen Ton, Kanäle, Fristen und Freigaben. Die KI hält sich daran und verfolgt jeden Fall. Braucht ein Fall eine Entscheidung, meldet sie sich bei Ihnen. Den Schritt vor Gericht geben immer Sie frei.</p>
     </div>
+    <div class="ml" id="ml">
+      <div class="ml-side ml-left" aria-hidden="true"></div>
+      <div class="ml-board">
+        <div class="ml-in">
+          <div class="ml-case">
+            <span class="ml-ico"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/><path d="M10 13h6M10 17h6"/></svg></span>
+            <div><b>Forderung RE-2026-0142</b><small>Hoffmann Bau GmbH, <span class="num">4.820,00&nbsp;€</span></small></div>
+            <span class="ml-on">Aktiv</span>
+          </div>
+          <div class="ml-stem" aria-hidden="true"></div>
+          <div class="ml-run">
+            <div class="ml-run-head"><b>Mahnlauf</b><span id="mlProfile">Profil: Ausgewogen</span></div>
+            <ol class="ml-rows" id="mlRows" aria-label="Schritte im Mahnlauf"></ol>
+          </div>
+        </div>
+      </div>
+      <div class="ml-side ml-right" aria-hidden="true"></div>
+      <svg class="ml-wires" id="mlWires" aria-hidden="true"></svg>
+    </div>
+    <p class="ml-foot">Ihren Ablauf richten wir in einem Call von 30 Minuten mit Ihnen ein. Weitreichende Schritte gibt ein Mensch frei.</p>
   </div>
 </section>
 
@@ -645,16 +827,30 @@ footer{background:var(--bg);padding:72px 0 40px;font-size:14px;color:var(--muted
       <h2>Rechnungen rein, Geld raus.</h2>
       <p>Offene Rechnungen kommen automatisch aus Ihrer Buchhaltung, Ihrem ERP oder Ihrem Shop zu uns. Niemand muss etwas abtippen oder Excel-Listen per E-Mail schicken.</p>
     </div>
-    <div class="int-grid">
-      <div class="int-col"><h3>Buchhaltung</h3><ul><li>DATEV</li><li>Lexware Office</li><li>sevdesk</li><li>Billomat</li><li>Zoho Books</li></ul></div>
-      <div class="int-col"><h3>ERP</h3><ul><li>SAP</li><li>Microsoft Dynamics 365</li><li>Odoo</li><li>Xentral</li><li>weclapp</li></ul></div>
-      <div class="int-col"><h3>Onlinehandel</h3><ul><li>Shopify</li><li>Shopware</li><li>WooCommerce</li><li>JTL</li></ul></div>
-      <div class="int-col"><h3>Zahlung und CRM</h3><ul><li>Stripe</li><li>PayPal</li><li>GoCardless</li><li>Salesforce</li><li>HubSpot</li></ul></div>
-      <div class="int-col"><h3>Weitere Wege</h3><ul><li>CSV- und Excel-Import</li><li>REST-API und Webhooks</li><li>Manuell im Dashboard anlegen</li></ul></div>
+    <div class="fl" id="fl">
+      <div class="fl-src">
+        <p class="fl-cap">Ihre Systeme</p>
+        <ul>
+          <li class="fl-node" data-n="0"><i><svg aria-hidden="true" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></svg></i><div><b>Buchhaltung</b><small>DATEV, Lexware, sevdesk</small></div></li>
+          <li class="fl-node" data-n="1"><i><svg aria-hidden="true" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg></i><div><b>ERP</b><small>SAP, Dynamics, Odoo</small></div></li>
+          <li class="fl-node" data-n="2"><i><svg aria-hidden="true" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h2l2.4 11h10L21 8H7"/><circle cx="10" cy="19.5" r="1.3"/><circle cx="17" cy="19.5" r="1.3"/></svg></i><div><b>Onlinehandel</b><small>Shopify, Shopware, WooCommerce</small></div></li>
+          <li class="fl-node" data-n="3"><i><svg aria-hidden="true" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/><path d="M10 13h6M10 17h6"/></svg></i><div><b>CSV und Excel</b><small>Export aus jeder Software</small></div></li>
+          <li class="fl-node" data-n="4"><i><svg aria-hidden="true" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 6l-3 12"/></svg></i><div><b>API</b><small>REST und Webhooks</small></div></li>
+          <li class="fl-node" data-n="5"><i><svg aria-hidden="true" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 9v11"/></svg></i><div><b>Dashboard</b><small>Manuell anlegen</small></div></li>
+        </ul>
+      </div>
+      <div class="fl-hub"><span class="fl-r"><svg aria-hidden="true" viewBox="92.4 -18.6 19.6 19.6" width="38" height="38"><path d="M111.08 -8.299A8.907 8.907 0 1 1 101.719 -17.66A2.4 2.4 0 0 1 101.97 -12.867A4.107 4.107 0 1 0 106.287 -8.551A2.4 2.4 0 0 1 111.08 -8.299Z" fill="#fff"/><path d="M105.574 -14.555a2.4 2.4 0 1 0 4.8 0a2.4 2.4 0 1 0 -4.8 0Z" fill="#9BE3C2"/></svg></span><b>Recovio</b><small>prüft, mahnt und zieht ein</small></div>
+      <div class="fl-out">
+        <div class="fl-money" aria-live="off">
+          <i>€</i>
+          <div><span>Ihr Geld <em class="fl-plus num" id="flPlus">+0,00&nbsp;€</em></span><b class="num" id="flSum">0,00&nbsp;€</b><small>auf Ihrem Konto</small></div>
+        </div>
+      </div>
+      <svg class="fl-wires" id="flWires" aria-hidden="true"></svg>
     </div>
-    <div class="payout">
+    <div class="fl-notes">
       <p>Eingehende Zahlungen ordnen wir der richtigen Rechnung zu und überweisen sie auf Ihr Konto. Den Stand jedes Falls sehen Sie live im Dashboard.</p>
-      <div><b class="num">6.960,00&nbsp;€</b><small>bereit zur Auszahlung</small></div>
+      <p>Außerdem angebunden: Microsoft Dynamics 365, Xentral, weclapp, JTL, Billomat, Zoho Books, Stripe, PayPal, GoCardless, Salesforce und HubSpot.</p>
     </div>
   </div>
 </section>
@@ -693,16 +889,39 @@ footer{background:var(--bg);padding:72px 0 40px;font-size:14px;color:var(--muted
   </div>
 </section>
 
-<section class="sec on-surface">
+<section class="sec steps-sec" id="start">
   <div class="wrap">
     <div class="sec-head">
       <h2>In drei Schritten startklar.</h2>
       <p>Es gibt kein Einführungsprojekt. Die Einrichtung dauert einen Call von 30 Minuten. Sobald Sie danach die ersten Fälle übergeben, gehen die ersten Erinnerungen noch am selben Tag raus.</p>
     </div>
     <ol class="step-list">
-      <li><span class="n">1</span><h3>Forderungen übergeben</h3><p>Einzeln anlegen, als CSV hochladen oder per Schnittstelle aus Ihrem System übertragen.</p><div class="chips"><span>DATEV</span><span>CSV</span><span>API</span><span>Manuell</span></div></li>
-      <li><span class="n">2</span><h3>Mahnflow festlegen</h3><p>Ton, Kanäle, Fristen, Ratenregeln und Freigaben legen wir gemeinsam in einem Call von 30 Minuten fest.</p><div class="chips"><span>E-Mail</span><span>SMS</span><span>Messenger</span><span>Brief</span></div></li>
-      <li><span class="n">3</span><h3>Geld erhalten</h3><p>Wir überweisen eingegangene Zahlungen auf Ihr Konto. Im Dashboard sehen Sie jederzeit, wo jeder Fall steht.</p><div class="chips"><span>Zuordnung</span><span>Auszahlung</span><span>Fallstatus</span></div></li>
+      <li><span class="n">1</span><h3>Forderungen übergeben</h3><p>Einzeln anlegen, als CSV hochladen oder per Schnittstelle aus Ihrem System übertragen.</p>
+        <div class="w" id="wImp">
+          <div class="w-head"><b>Import</b><span>Heute</span></div>
+          <div class="imp-file"><span class="imp-ico" id="impIco">CSV</span><div class="imp-body"><span class="imp-name" id="impName">offene_posten_okt.csv</span><span class="imp-bar"><i id="impBar"></i></span></div><b class="imp-n num" id="impN">248 Posten</b></div>
+          <div class="w-opts" role="group" aria-label="Importweg wählen"><button type="button" aria-pressed="false" data-src="0">DATEV</button><button type="button" aria-pressed="true" data-src="1">CSV</button><button type="button" aria-pressed="false" data-src="2">API</button><button type="button" aria-pressed="false" data-src="3">Manuell</button></div>
+        </div>
+      </li>
+      <li><span class="n">2</span><h3>Mahnflow festlegen</h3><p>Ton, Kanäle, Fristen, Ratenregeln und Freigaben legen wir gemeinsam in einem Call von 30 Minuten fest.</p>
+        <div class="w" id="wFlow">
+          <div class="w-head"><b>Ihr Mahnflow</b><span id="wfProfile">Profil: Ausgewogen</span></div>
+          <label class="tone"><span>Freundlich</span><input type="range" min="0" max="100" value="45" id="wfTone" aria-label="Ton des Mahnflows, von freundlich bis bestimmt"><span>Bestimmt</span></label>
+          <div class="w-opts ch" role="group" aria-label="Kanäle wählen"><button type="button" aria-pressed="true">E-Mail</button><button type="button" aria-pressed="true">SMS</button><button type="button" aria-pressed="false">Messenger</button><button type="button" aria-pressed="false">Brief</button></div>
+          <div class="gate"><span>Freigabe vor Gericht</span><em>immer an</em><span class="sw" role="img" aria-label="Eingeschaltet"></span></div>
+        </div>
+      </li>
+      <li><span class="n">3</span><h3>Geld erhalten</h3><p>Wir überweisen eingegangene Zahlungen auf Ihr Konto. Im Dashboard sehen Sie jederzeit, wo jeder Fall steht.</p>
+        <div class="w w-pay" id="wPay">
+          <div class="w-head"><b>Zahlungseingänge</b><span class="w-live"><i></i>Live</span></div>
+          <ul id="payList">
+            <li><span class="num">RE-0142</span><span>Hoffmann Bau</span><b class="num">+4.820,00&nbsp;€</b></li>
+            <li><span class="num">RE-0139</span><span>Keller KG</span><b class="num">+1.250,00&nbsp;€</b></li>
+            <li><span class="num">RE-0131</span><span>Weber Fotografie</span><b class="num">+890,00&nbsp;€</b></li>
+          </ul>
+          <div class="pay-foot"><div><small id="payLbl">Bereit zur Auszahlung</small><b class="num" id="paySum">6.960,00&nbsp;€</b></div><button type="button" class="pay-btn" id="payBtn">Jetzt auszahlen</button></div>
+        </div>
+      </li>
     </ol>
   </div>
 </section>
@@ -891,18 +1110,262 @@ footer{background:var(--bg);padding:72px 0 40px;font-size:14px;color:var(--muted
   show(0);
 
   // Dunning profiles
-  const F = [
-    [['Tag 0','Rechnung versendet','pill-n','Versendet'],['Tag 10','Freundliche Erinnerung per E-Mail','pill-g','Automatisch'],['Tag 24','Zweite Erinnerung mit Ratenangebot','pill-g','Automatisch'],['Tag 45','Persönlicher Anruf','pill-n','Mitarbeiter'],['Tag 60','Übergabe ins Inkasso','pill-a','Ihre Freigabe']],
-    [['Tag 0','Rechnung versendet','pill-n','Versendet'],['Tag 7','Erinnerung per E-Mail und SMS','pill-g','Automatisch'],['Tag 18','Mahnung mit Fristsetzung','pill-g','Automatisch'],['Tag 30','Übergabe ins Inkasso','pill-g','Automatisch'],['Tag 60','Gerichtliches Mahnverfahren','pill-a','Ihre Freigabe']],
-    [['Tag 0','Rechnung versendet','pill-n','Versendet'],['Tag 3','Erinnerung auf allen Kanälen','pill-g','Automatisch'],['Tag 10','Letzte Mahnung','pill-g','Automatisch'],['Tag 14','Inkassoschreiben','pill-g','Automatisch'],['Tag 35','Gerichtliches Mahnverfahren','pill-a','Ihre Freigabe']],
-  ];
-  const segs = [...document.querySelectorAll('.seg button')], flow = $('flow');
-  const setF = i => {
-    segs.forEach((b, j) => b.setAttribute('aria-pressed', j === i));
-    flow.innerHTML = F[i].map(([d, s, c, l]) => `<li><span>${d}</span><span>${s}</span><span class="pill ${c}">${l}</span></li>`).join('');
+  // Shared helpers for the animated widgets
+  const SVGI = {
+    mail: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
+    sms: '<path d="M4 5h16v11H9l-5 4z"/>',
+    chat: '<path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l1-4.2A8 8 0 1 1 20 12Z"/>',
+    doc: '<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/><path d="M10 13h6M10 17h6"/>',
+    phone: '<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>',
+    check: '<path d="m5 12.5 4.5 4.5L19 7.5"/>',
+    gate: '<rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>',
+    court: '<path d="M12 3v18M6 21h12M4 7h16M7 7l-3 7a3 3 0 0 0 6 0zM17 7l-3 7a3 3 0 0 0 6 0z"/>',
+    euro: '<path d="M17 6.5A7 7 0 1 0 17 17.5M4 10.5h9M4 13.5h9"/>',
+    eye: '<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/>',
+    card: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18"/>',
+    ear: '<path d="M6 9a6 6 0 1 1 12 0c0 4-4 5-4 8a3 3 0 0 1-6 0"/>',
+    arrow: '<path d="M5 4v9a3 3 0 0 0 3 3h11"/><path d="m15 12 4 4-4 4"/>'
   };
-  segs.forEach((b, i) => b.addEventListener('click', () => setF(i)));
-  setF(1);
+  const ico = (k, s = 16) => `<svg aria-hidden="true" viewBox="0 0 24 24" width="${s}" height="${s}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${SVGI[k]}</svg>`;
+  const eur = n => n.toLocaleString('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' €';
+  const countTo = (el, from, to, ms = 650, fmt = eur) => {
+    if (reduce) { el.textContent = fmt(to); return; }
+    const t0 = performance.now();
+    const f = t => { const k = Math.min(1, (t - t0) / ms), e = 1 - Math.pow(1 - k, 3); el.textContent = fmt(from + (to - from) * e); if (k < 1) requestAnimationFrame(f); };
+    requestAnimationFrame(f);
+  };
+  const onView = (el, enter, leave, margin = '0px') => new IntersectionObserver(([e]) => e.isIntersecting ? enter() : leave && leave(), { rootMargin: margin, threshold: .15 }).observe(el);
+
+  // Rules: the Mahnlauf plays one case per profile; the AI explains each change of course
+  const KM = 'Kaufmännisches Mahnwesen', AI_ = 'Außergerichtliches Inkasso', GM = 'Gerichtliches Mahnverfahren';
+  const ML = [
+    { name: 'Behutsam', steps: [
+      { t: 'Freundlicher Reminder', c: KM, ch: 'E-Mail', i: 'mail', s: 'Versand läuft' },
+      { t: 'Persönlicher Anruf', c: KM, ch: 'Telefon', i: 'phone', s: 'Anruf läuft', ai: { side: 'r', i: 'ear', see: 'Kurzfristiger Engpass im Gespräch genannt', so: 'Ratenangebot direkt beilegen' } },
+      { t: 'Inkassoschreiben freigegeben', c: 'Ihre Freigabe', ch: 'Freigabe', i: 'gate', s: 'Wartet auf Ihre Freigabe', k: 'gate' },
+      { t: 'Zahlungsaufforderung mit Ratenangebot', c: AI_, ch: 'Brief', i: 'doc', s: 'Versand läuft' },
+      { t: 'Ratenplan angenommen', c: 'Erfolg', ch: '6 Raten', i: 'check', s: 'Zuordnung läuft', k: 'ok' }
+    ] },
+    { name: 'Ausgewogen', steps: [
+      { t: 'Reminder mit Zahlungslink', c: KM, ch: 'E-Mail', i: 'mail', s: 'Versand läuft', ai: { side: 'l', i: 'eye', see: 'Reminder per E-Mail nicht geöffnet', so: 'Nächster Kontakt per SMS' } },
+      { t: 'SMS mit Zahlungslink', c: KM, ch: 'SMS', i: 'sms', s: 'Versand läuft' },
+      { t: 'Inkassoschreiben', c: AI_, ch: 'Brief', i: 'doc', s: 'Versand läuft', ai: { side: 'r', i: 'card', see: 'Zahlungsseite nach dem Schreiben zweimal abgebrochen', so: 'Ratenzahlung per Messenger anbieten' } },
+      { t: 'Ratenangebot per Messenger', c: AI_, ch: 'Messenger', i: 'chat', s: 'Versand läuft', ai: { side: 'l', i: 'chat', see: 'Kann laut Antwort jeweils zum Monatsende zahlen', so: '4 Raten zum Monatsende festlegen' } },
+      { t: 'Ratenplan bestätigt', c: 'Erfolg', ch: '4 Raten', i: 'check', s: 'Zuordnung läuft', k: 'ok' },
+      { t: 'Rate 1 eingegangen', c: 'Erfolg', ch: '+1.205 €', i: 'euro', s: 'Zuordnung läuft', k: 'ok' }
+    ] },
+    { name: 'Konsequent', steps: [
+      { t: 'Reminder', c: KM, ch: 'E-Mail', i: 'mail', s: 'Versand läuft' },
+      { t: 'Androhung gerichtlicher Schritte', c: AI_, ch: 'Brief', i: 'doc', s: 'Versand läuft' },
+      { t: 'Letzte Frist per SMS und Messenger', c: AI_, ch: 'SMS', i: 'sms', s: 'Versand läuft' },
+      { t: 'Anruf durch KI-Sprachassistent', c: AI_, ch: 'Telefon', i: 'phone', s: 'Anruf läuft', ai: { side: 'r', i: 'ear', see: 'Keine Einwände, keine Zahlungszusage', so: 'Mahnbescheid zur Freigabe vorlegen' } },
+      { t: 'Mahnbescheid freigegeben', c: 'Ihre Freigabe', ch: 'Freigabe', i: 'gate', s: 'Wartet auf Ihre Freigabe', k: 'gate' },
+      { t: 'Mahnbescheid beantragt', c: GM, ch: 'Gericht', i: 'court', s: 'Antrag läuft' },
+      { t: 'Vollstreckungsbescheid beantragt', c: GM, ch: 'Gericht', i: 'court', s: 'Antrag läuft' }
+    ] }
+  ];
+  const mlBox = $('ml'), mlRows = $('mlRows'), mlWires = $('mlWires'), mlSides = { l: mlBox.querySelector('.ml-left'), r: mlBox.querySelector('.ml-right') };
+  const segs = [...document.querySelectorAll('.seg button')];
+  const narrow = matchMedia('(max-width: 1060px)');
+  let mlP = 1, mlT = [], mlLinks = [], mlRaf = 0, mlSeen = false;
+  const mlLater = (fn, ms) => mlT.push(setTimeout(fn, ms));
+  const mlClear = () => { mlT.forEach(clearTimeout); mlT = []; mlRows.innerHTML = ''; mlSides.l.innerHTML = mlSides.r.innerHTML = ''; mlWires.innerHTML = ''; mlLinks = []; };
+  const mlRow = st => {
+    const li = document.createElement('li');
+    li.className = 'ml-row' + (st.k ? ' ' + st.k : '');
+    li.innerHTML = `<span class="ri">${ico(st.i)}</span><div><b>${st.t}</b><span class="rs">${st.c}</span></div><span class="rc">${st.ch}</span>`;
+    return li;
+  };
+  const mlAdd = (st, instant) => {
+    const li = mlRow(st);
+    if (instant) { mlRows.prepend(li); return li; }
+    const rs = li.querySelector('.rs');
+    rs.textContent = st.s; li.classList.add('is-new');
+    const kids = [...mlRows.children], before = kids.map(k => k.getBoundingClientRect().top);
+    mlRows.prepend(li);
+    kids.forEach((k, n) => { const d = before[n] - k.getBoundingClientRect().top; if (d) k.animate([{ transform: `translateY(${d}px)` }, { transform: 'none' }], { duration: 600, easing: 'cubic-bezier(.2,.8,.2,1)' }); });
+    li.animate([{ opacity: 0, transform: 'translateY(-10px)' }, { opacity: 1, transform: 'none' }], { duration: 500, easing: 'ease-out' });
+    mlLater(() => { rs.textContent = st.c; li.classList.remove('is-new'); }, 1600);
+    return li;
+  };
+  const mlAi = (st, li, instant) => {
+    const a = st.ai;
+    if (narrow.matches) {
+      const n = document.createElement('li');
+      n.className = 'ml-note';
+      n.innerHTML = `<span>KI erkennt: ${a.see}</span><b>Deshalb: ${a.so}</b>`;
+      li.after(n);
+      if (!instant) n.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 500 });
+      return;
+    }
+    const c = document.createElement('div');
+    c.className = 'ai';
+    c.innerHTML = `<div class="ai-top"><span class="ai-ico">${ico(a.i)}</span><div><small>KI erkennt</small><b>${a.see}</b></div><span class="ai-new">Neu</span></div><div class="ai-so">${ico('arrow')}<div><small>Deshalb</small><b>${a.so}</b></div></div>`;
+    mlSides[a.side].append(c);
+    mlLinks.forEach(l => l.c.classList.remove('fresh'));
+    mlLinks.push({ c, li, side: a.side });
+    mlLayout();
+    requestAnimationFrame(() => { c.classList.add('show'); if (!instant) c.classList.add('fresh'); });
+  };
+  const mlLayout = () => {
+    if (narrow.matches || !mlLinks.length) return;
+    const box = mlBox.getBoundingClientRect(), run = mlRows.parentElement.getBoundingClientRect(), clip = mlRows.getBoundingClientRect().bottom - 40;
+    const items = mlLinks.map(l => { const r = l.li.getBoundingClientRect(); return { l, y: r.top + r.height / 2 - box.top, alive: r.top + r.height / 2 < clip }; }).sort((x, y) => x.y - y.y);
+    const floor = { l: -1e9, r: -1e9 };
+    let svg = '';
+    items.forEach(({ l, y, alive }) => {
+      const h = l.c.offsetHeight, sideBox = mlSides[l.side].getBoundingClientRect();
+      const top = Math.max(y - h / 2 - (sideBox.top - box.top), floor[l.side]);
+      floor[l.side] = top + h + 14;
+      l.c.style.transform = `translateY(${top}px)`;
+      l.c.classList.toggle('gone', !alive);
+      if (!alive || !l.c.classList.contains('show')) return;
+      const cy = sideBox.top - box.top + top + Math.min(h / 2, 44);
+      const x1 = l.side === 'l' ? sideBox.right - box.left : sideBox.left - box.left;
+      const x2 = l.side === 'l' ? run.left - box.left : run.right - box.left;
+      const m = (x1 + x2) / 2;
+      svg += `<path d="M${x1} ${cy}C${m} ${cy} ${m} ${y} ${x2} ${y}"/><circle cx="${x1}" cy="${cy}" r="4"/><circle cx="${x2}" cy="${y}" r="4.5"/>`;
+    });
+    mlWires.innerHTML = svg;
+  };
+  const mlLoop = () => { mlLayout(); mlRaf = requestAnimationFrame(mlLoop); };
+  const mlRun = () => {
+    mlClear();
+    const P = ML[mlP];
+    $('mlProfile').textContent = 'Profil: ' + P.name;
+    if (reduce) { P.steps.forEach(st => { const li = mlAdd(st, true); if (st.ai) mlAi(st, li, true); }); requestAnimationFrame(mlLayout); return; }
+    let t = 400;
+    P.steps.forEach(st => {
+      mlLater(() => { const li = mlAdd(st); if (st.ai) mlLater(() => mlAi(st, li), 1300); }, t);
+      t += st.ai ? 3400 : 2300;
+    });
+    mlLater(() => [...mlRows.children, ...mlBox.querySelectorAll('.ai')].forEach(e => e.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 600, fill: 'forwards' })), t + 3600);
+    mlLater(() => { mlWires.innerHTML = ''; mlLinks = []; }, t + 3700);
+    mlLater(mlRun, t + 4300);
+  };
+  const mlStart = () => { if (mlSeen) return; mlSeen = true; mlRun(); if (!reduce) mlLoop(); };
+  const mlStop = () => { if (!mlSeen) return; mlSeen = false; mlClear(); cancelAnimationFrame(mlRaf); };
+  segs.forEach((b, n) => b.addEventListener('click', () => {
+    mlP = n; segs.forEach((x, k) => x.setAttribute('aria-pressed', k === n));
+    if (mlSeen) mlRun();
+  }));
+  narrow.addEventListener('change', () => { if (mlSeen) mlRun(); });
+  addEventListener('resize', () => { if (reduce) mlLayout(); });
+  onView(mlBox, mlStart, mlStop);
+
+  // Integrations: invoices flow in from your systems, money flows out to your account
+  const fl = $('fl'), flW = $('flWires'), flNodes = [...fl.querySelectorAll('.fl-node')], flHub = fl.querySelector('.fl-r'), flMoney = fl.querySelector('.fl-money');
+  const flNarrow = matchMedia('(max-width: 1060px)');
+  const PAY = [[0, 4820], [2, 39.9], [1, 1250], [2, 89.9], [3, 480], [4, 14.6], [0, 312.5], [5, 2140], [1, 890], [2, 129]];
+  let flIn = [], flOut = '', flSum = 0, flI = 0, flTimer = 0;
+  const flPath = (A, B) => {
+    const f = fl.getBoundingClientRect(), a = A.getBoundingClientRect(), b = B.getBoundingClientRect();
+    if (b.left >= a.right - 4) {
+      const x1 = a.right - f.left, y1 = a.top + a.height / 2 - f.top, x2 = b.left - f.left, y2 = b.top + b.height / 2 - f.top, m = (x1 + x2) / 2;
+      return `M${x1} ${y1}C${m} ${y1} ${m} ${y2} ${x2} ${y2}`;
+    }
+    const x1 = a.left + a.width / 2 - f.left, y1 = a.bottom - f.top, x2 = b.left + b.width / 2 - f.left, y2 = b.top - f.top, m = (y1 + y2) / 2;
+    return `M${x1} ${y1}C${x1} ${m} ${x2} ${m} ${x2} ${y2}`;
+  };
+  const flDraw = () => {
+    flIn = flNarrow.matches ? [flPath(fl.querySelector('.fl-src ul'), flHub)] : flNodes.map(n => flPath(n, flHub));
+    flOut = flPath(flHub, flMoney);
+    flW.innerHTML = [...flIn, flOut].map(d => `<path class="base" d="${d}"/>`).join('');
+  };
+  const flPulse = (d, ms) => new Promise(res => {
+    const p = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    p.setAttribute('class', 'pulse'); p.setAttribute('d', d); flW.append(p);
+    const L = p.getTotalLength(), seg = 30;
+    p.style.strokeDasharray = `${seg} ${L + seg}`;
+    p.animate([{ strokeDashoffset: seg }, { strokeDashoffset: -L }], { duration: ms, easing: 'cubic-bezier(.45,0,.25,1)' }).onfinish = () => { p.remove(); res(); };
+  });
+  const flStep = async () => {
+    const [n, amt] = PAY[flI++ % PAY.length];
+    flNodes[n].classList.add('hot'); setTimeout(() => flNodes[n].classList.remove('hot'), 1000);
+    await flPulse(flIn[flNarrow.matches ? 0 : n], 900);
+    flHub.classList.add('hot'); setTimeout(() => flHub.classList.remove('hot'), 550);
+    await flPulse(flOut, 650);
+    countTo($('flSum'), flSum, flSum + amt); flSum += amt;
+    const plus = $('flPlus'); plus.textContent = '+' + eur(amt); plus.classList.remove('pop'); void plus.offsetWidth; plus.classList.add('pop');
+    flMoney.classList.add('hot'); setTimeout(() => flMoney.classList.remove('hot'), 700);
+  };
+  new ResizeObserver(flDraw).observe(fl);
+  if (reduce) { flSum = PAY.reduce((x, p) => x + p[1], 0); $('flSum').textContent = eur(flSum); $('flPlus').textContent = '+' + eur(PAY[PAY.length - 1][1]); }
+  else onView(fl, () => { if (!flTimer) { flStep(); flTimer = setInterval(flStep, 2100); } }, () => { clearInterval(flTimer); flTimer = 0; });
+
+  // Steps: import source, tone and channels, payout
+  const SRC = [
+    { ico: 'DATEV', name: 'debitoren_okt.csv', n: 248 },
+    { ico: 'CSV', name: 'offene_posten_okt.csv', n: 248 },
+    { ico: 'API', name: 'API verbunden', live: true },
+    { ico: 'NEU', name: 'Neue Forderung', n: 1 }
+  ];
+  const impBtns = [...document.querySelectorAll('#wImp [data-src]')];
+  const impRun = n => {
+    const s = SRC[n], bar = $('impBar');
+    impBtns.forEach((b, k) => b.setAttribute('aria-pressed', k === n));
+    $('impIco').textContent = s.ico; $('impName').textContent = s.name;
+    bar.getAnimations().forEach(a => a.cancel());
+    bar.parentElement.classList.toggle('flow', !!s.live && !reduce);
+    if (s.live) { $('impN').textContent = 'Laufend'; return; }
+    if (!reduce) bar.animate([{ width: '0%' }, { width: '100%' }], { duration: 1300, easing: 'ease-out' });
+    countTo($('impN'), 0, s.n, 1300, v => Math.round(v) + ' Posten');
+  };
+  impBtns.forEach((b, n) => b.addEventListener('click', () => impRun(n)));
+  let impSeen = false;
+  onView($('wImp'), () => { if (!impSeen) { impSeen = true; impRun(1); } });
+
+  const tone = $('wfTone'), PROF = ['Behutsam', 'Ausgewogen', 'Konsequent'];
+  const toneSet = () => { const v = +tone.value; tone.style.setProperty('--v', v + '%'); $('wfProfile').textContent = 'Profil: ' + PROF[v < 34 ? 0 : v < 67 ? 1 : 2]; };
+  tone.addEventListener('input', toneSet); toneSet();
+  const chBtns = [...document.querySelectorAll('#wFlow .ch button')];
+  chBtns.forEach(b => b.addEventListener('click', () => {
+    const on = b.getAttribute('aria-pressed') === 'true';
+    if (on && chBtns.filter(x => x.getAttribute('aria-pressed') === 'true').length === 1) { b.classList.remove('nope'); void b.offsetWidth; b.classList.add('nope'); return; }
+    b.setAttribute('aria-pressed', !on);
+  }));
+
+  const payList = $('payList'), payBtn = $('payBtn');
+  const NEWPAY = [['RE-0151', 'Brandt Elektro', 1480], ['RE-0153', 'Lindner Café', 265.5], ['RE-0148', 'Vogt Metallbau', 3190]];
+  let payN = 0;
+  payBtn.addEventListener('click', () => {
+    payBtn.disabled = true; payBtn.textContent = 'Auszahlung läuft …';
+    setTimeout(() => {
+      payBtn.textContent = 'Ausgezahlt'; $('payLbl').textContent = 'An Sie ausgezahlt';
+      payList.querySelectorAll('li').forEach(l => l.classList.add('paid'));
+      setTimeout(() => {
+        const [re, who, amt] = NEWPAY[payN++ % NEWPAY.length];
+        const li = document.createElement('li');
+        li.innerHTML = `<span class="num">${re}</span><span>${who}</span><b class="num">+${eur(amt)}</b>`;
+        payList.prepend(li);
+        if (!reduce) li.animate([{ opacity: 0, transform: 'translateY(-8px)' }, { opacity: 1, transform: 'none' }], { duration: 500, easing: 'ease-out' });
+        while (payList.children.length > 3) payList.lastElementChild.remove();
+        $('paySum').textContent = eur(amt); $('payLbl').textContent = 'Bereit zur Auszahlung';
+        payBtn.disabled = false; payBtn.textContent = 'Jetzt auszahlen';
+      }, 2600);
+    }, reduce ? 0 : 900);
+  });
+
+  // Scroll progress: one segment per section
+  const progSecs = [...document.querySelectorAll('main > section')];
+  const prog = document.createElement('div');
+  prog.className = 'prog'; prog.setAttribute('aria-hidden', 'true');
+  prog.innerHTML = progSecs.map(() => '<span><i></i></span>').join('');
+  document.body.append(prog);
+  const progBars = [...prog.querySelectorAll('i')];
+  let progQ = false;
+  const progSet = () => {
+    progQ = false;
+    const y = scrollY, mid = y + innerHeight / 2, end = document.documentElement.scrollHeight - innerHeight - 2;
+    progSecs.forEach((s, n) => {
+      const r = s.getBoundingClientRect(), top = r.top + y;
+      const k = y >= end ? 1 : Math.max(0, Math.min(1, (mid - top) / r.height));
+      progBars[n].style.transform = `scaleX(${k})`;
+    });
+  };
+  addEventListener('scroll', () => { if (!progQ) { progQ = true; requestAnimationFrame(progSet); } }, { passive: true });
+  addEventListener('resize', progSet);
+  progSet();
 
   // Booking: same API as recovio.de (GET/POST api/termine)
   const API = 'api/termine';

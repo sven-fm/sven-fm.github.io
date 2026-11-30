@@ -1,0 +1,36 @@
+# Recovio
+
+> Recovio GmbH (München) übernimmt Forderungsmanagement, kaufmännisches Mahnwesen und Inkasso für Unternehmen in Deutschland, von der ersten Zahlungserinnerung bis zum Vollstreckungsbescheid. Recovio ist registrierter Inkassodienstleister nach § 10 Abs. 1 Nr. 1 RDG unter Aufsicht des Bundesamts für Justiz. Im Inkasso leisten Auftraggeber keine Vorauszahlung.
+
+## Leistungen
+
+- [Forderungsmanagement](https://recovio.de/#leistungen): Überwachung offener Posten, Hinweis vor Fälligkeit, automatische Zuordnung von Zahlungseingängen. Im Namen des Auftraggebers.
+- [Kaufmännisches Mahnwesen](https://recovio.de/mahnwesen): Zahlungserinnerungen und Mahnungen mit Logo und Absender des Auftraggebers, per E-Mail, SMS, Messenger oder Brief.
+- [Inkasso](https://recovio.de/inkasso): Außergerichtliches Inkasso durch Recovio im eigenen Namen, vom Inkassoschreiben bis zum Ratenplan.
+- [Gerichtliches Mahnverfahren](https://recovio.de/gerichtliches-mahnverfahren): Mahnbescheid und Vollstreckungsbescheid. Der Schritt vor Gericht wird immer vom Auftraggeber freigegeben.
+
+## Arbeitsweise
+
+- KI wertet das Zahlungsverhalten jedes Schuldners aus (Öffnungsverhalten, Zahlungszeitpunkte, Reaktion je Kanal) und wählt Kanal, Zeitpunkt und Ton.
+- Mahnprofile: Behutsam, Ausgewogen, Konsequent. Ton, Kanäle, Fristen, Ratenregeln und Freigaben legt der Auftraggeber fest.
+- Weitreichende Schritte gibt immer ein Mensch frei.
+- Anbindung: DATEV, Lexware Office, sevdesk, SAP, Microsoft Dynamics 365, Odoo, Xentral, weclapp, JTL, Shopware, Shopify, WooCommerce, Stripe, PayPal, GoCardless, Salesforce, HubSpot; außerdem CSV/Excel, REST-API mit Webhooks und manuelle Erfassung im Dashboard.
+- Zahlungen werden zugeordnet und an den Auftraggeber ausgekehrt; der Stand jedes Falls ist live im Dashboard sichtbar.
+
+## Preise
+
+- Inkasso: keine Vorauszahlung. Die Inkassovergütung wird zusammen mit der Forderung als Verzugsschaden beim Schuldner geltend gemacht. Abrechnung je Akte.
+- Forderungsmanagement und Mahnwesen: Angebot nach Volumen und Umfang.
+
+## Registrierung und Aufsicht
+
+- Registrierter Inkassodienstleister gemäß § 10 Abs. 1 Nr. 1 RDG, Aktenzeichen 2026 0004 7436: [Rechtsdienstleistungsregister](https://www.rechtsdienstleistungsregister.de/)
+- Aufsichtsbehörde: [Bundesamt für Justiz](https://www.bundesjustizamt.de/)
+- Handelsregister: Recovio GmbH, Amtsgericht München, HRB 316125
+- Sitz: Adalbertstraße 56, 80799 München
+
+## Kontakt
+
+- [Demo vereinbaren](https://recovio.de/#demo): 25 Minuten per Video mit Victor Neumann (Geschäftsführer und Mitgründer), kostenlos und unverbindlich.
+- [Impressum](https://recovio.de/impressum)
+- [Datenschutz](https://recovio.de/datenschutz)

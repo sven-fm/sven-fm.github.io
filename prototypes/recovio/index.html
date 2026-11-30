@@ -219,8 +219,8 @@ h2{font-size:clamp(34px,4.4vw,60px);line-height:1.04;letter-spacing:-.03em;font-
 .track .grp::before{display:none}
 
 /* Image band */
-.band{position:relative;height:max(420px,min(56.25vw,88vh));overflow:hidden}
-.band img{width:100%;height:100%;object-fit:cover;object-position:48% 50%}
+.band{position:relative;height:clamp(360px,34vw,620px);overflow:hidden}
+.band img{width:100%;height:100%;object-fit:cover;object-position:48% 68%}
 .band-caption{position:absolute;left:0;right:0;bottom:0;color:#fff;padding:160px 0 48px;background:linear-gradient(0deg,rgba(var(--scrim),.92) 0%,rgba(var(--scrim),.7) 45%,rgba(var(--scrim),0) 100%)}
 .band-caption blockquote{font-family:var(--serif);font-size:clamp(24px,3vw,42px);line-height:1.18;letter-spacing:-.01em;max-width:34ch;font-weight:400}
 
@@ -440,7 +440,7 @@ footer{background:var(--bg);padding:72px 0 40px;font-size:14px;color:var(--muted
   .stage h3{font-size:24px}
   .mock{padding:14px}
   .mock-row .pill{min-width:0}
-  .band{height:70vh}
+  .band{height:58vh}
   .band-caption{padding-bottom:32px}
   .seg{display:flex}.seg button{flex:1;padding:10px 6px;font-size:14px}
   .flow li{grid-template-columns:52px 1fr;gap:4px 12px}

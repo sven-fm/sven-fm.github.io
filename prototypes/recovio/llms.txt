@@ -4,10 +4,10 @@
 
 ## Leistungen
 
-- [Forderungsmanagement](https://recovio.de/#leistungen): Überwachung offener Posten, Hinweis vor Fälligkeit, automatische Zuordnung von Zahlungseingängen. Im Namen des Auftraggebers.
+- [Forderungsmanagement](https://recovio.de/#leistungen): Recovio behält offene Posten im Blick, erinnert vor der Fälligkeit und ordnet Zahlungen automatisch zu. Im Namen des Auftraggebers.
 - [Kaufmännisches Mahnwesen](https://recovio.de/mahnwesen): Zahlungserinnerungen und Mahnungen mit Logo und Absender des Auftraggebers, per E-Mail, SMS, Messenger oder Brief.
 - [Inkasso](https://recovio.de/inkasso): Außergerichtliches Inkasso durch Recovio im eigenen Namen, vom Inkassoschreiben bis zum Ratenplan.
-- [Gerichtliches Mahnverfahren](https://recovio.de/gerichtliches-mahnverfahren): Mahnbescheid und Vollstreckungsbescheid. Der Schritt vor Gericht wird immer vom Auftraggeber freigegeben.
+- [Gerichtliches Mahnverfahren](https://recovio.de/gerichtliches-mahnverfahren): Mahnbescheid und Vollstreckungsbescheid. Den Schritt vor Gericht gibt immer der Auftraggeber frei.
 
 ## Arbeitsweise
 
@@ -15,11 +15,11 @@
 - Mahnprofile: Behutsam, Ausgewogen, Konsequent. Ton, Kanäle, Fristen, Ratenregeln und Freigaben legt der Auftraggeber fest.
 - Weitreichende Schritte gibt immer ein Mensch frei.
 - Anbindung: DATEV, Lexware Office, sevdesk, SAP, Microsoft Dynamics 365, Odoo, Xentral, weclapp, JTL, Shopware, Shopify, WooCommerce, Stripe, PayPal, GoCardless, Salesforce, HubSpot; außerdem CSV/Excel, REST-API mit Webhooks und manuelle Erfassung im Dashboard.
-- Zahlungen werden zugeordnet und an den Auftraggeber ausgekehrt; der Stand jedes Falls ist live im Dashboard sichtbar.
+- Recovio ordnet eingehende Zahlungen der richtigen Rechnung zu und überweist sie an den Auftraggeber. Den Stand jedes Falls sieht der Auftraggeber live im Dashboard.
 
 ## Preise
 
-- Inkasso: keine Vorauszahlung. Die Inkassovergütung wird zusammen mit der Forderung als Verzugsschaden beim Schuldner geltend gemacht. Abrechnung je Akte.
+- Inkasso: keine Vorauszahlung. Recovio fordert die Inkassovergütung zusammen mit der Forderung als Verzugsschaden vom Schuldner ein. Abrechnung je Akte.
 - Forderungsmanagement und Mahnwesen: Angebot nach Volumen und Umfang.
 
 ## Registrierung und Aufsicht

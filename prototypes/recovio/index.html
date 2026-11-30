@@ -911,7 +911,7 @@ main>section{scroll-snap-align:start}
           <div class="gate"><span>Freigabe vor Gericht</span><em>immer an</em><span class="sw" role="img" aria-label="Eingeschaltet"></span></div>
         </div>
       </li>
-      <li><span class="n">3</span><h3>Geld erhalten</h3><p>Wir überweisen eingegangene Zahlungen auf Ihr Konto. Im Dashboard sehen Sie jederzeit, wo jeder Fall steht.</p>
+      <li><span class="n">3</span><h3>Geld erhalten</h3><p>Wir ordnen eingegangene Zahlungen zu und kehren sie an Sie aus. Im Dashboard sehen Sie jederzeit, wo jeder Fall steht.</p>
         <div class="w w-pay" id="wPay">
           <div class="w-head"><b>Zahlungseingänge</b><span class="w-live"><i></i>Live</span></div>
           <ul id="payList">
@@ -919,7 +919,7 @@ main>section{scroll-snap-align:start}
             <li><span class="num">RE-0139</span><span>Keller KG</span><b class="num">+1.250,00&nbsp;€</b></li>
             <li><span class="num">RE-0131</span><span>Weber Fotografie</span><b class="num">+890,00&nbsp;€</b></li>
           </ul>
-          <div class="pay-foot"><div><small id="payLbl">Bereit zur Auszahlung</small><b class="num" id="paySum">6.960,00&nbsp;€</b></div><button type="button" class="pay-btn" id="payBtn">Jetzt auszahlen</button></div>
+          <div class="pay-foot"><div><small id="payLbl">Bereit zur Auskehrung</small><b class="num" id="paySum">6.960,00&nbsp;€</b></div><button type="button" class="pay-btn" id="payBtn">Jetzt auskehren</button></div>
         </div>
       </li>
     </ol>
@@ -1329,9 +1329,9 @@ main>section{scroll-snap-align:start}
   const NEWPAY = [['RE-0151', 'Brandt Elektro', 1480], ['RE-0153', 'Lindner Café', 265.5], ['RE-0148', 'Vogt Metallbau', 3190]];
   let payN = 0;
   payBtn.addEventListener('click', () => {
-    payBtn.disabled = true; payBtn.textContent = 'Auszahlung läuft …';
+    payBtn.disabled = true; payBtn.textContent = 'Auskehrung läuft …';
     setTimeout(() => {
-      payBtn.textContent = 'Ausgezahlt'; $('payLbl').textContent = 'An Sie ausgezahlt';
+      payBtn.textContent = 'Ausgekehrt'; $('payLbl').textContent = 'An Sie ausgekehrt';
       payList.querySelectorAll('li').forEach(l => l.classList.add('paid'));
       setTimeout(() => {
         const [re, who, amt] = NEWPAY[payN++ % NEWPAY.length];
@@ -1340,8 +1340,8 @@ main>section{scroll-snap-align:start}
         payList.prepend(li);
         if (!reduce) li.animate([{ opacity: 0, transform: 'translateY(-8px)' }, { opacity: 1, transform: 'none' }], { duration: 500, easing: 'ease-out' });
         while (payList.children.length > 3) payList.lastElementChild.remove();
-        $('paySum').textContent = eur(amt); $('payLbl').textContent = 'Bereit zur Auszahlung';
-        payBtn.disabled = false; payBtn.textContent = 'Jetzt auszahlen';
+        $('paySum').textContent = eur(amt); $('payLbl').textContent = 'Bereit zur Auskehrung';
+        payBtn.disabled = false; payBtn.textContent = 'Jetzt auskehren';
       }, 2600);
     }, reduce ? 0 : 900);
   });

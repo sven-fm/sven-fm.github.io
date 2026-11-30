@@ -1,0 +1,1021 @@
+<!doctype html>
+<html lang="de" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Forderungsmanagement, Mahnwesen und Inkasso | Recovio</title>
+<meta name="description" content="Recovio begleitet offene Rechnungen von der ersten Erinnerung bis zum Vollstreckungsbescheid. Registrierter Inkassodienstleister, im Inkasso ohne Vorauszahlung.">
+<link rel="canonical" href="https://recovio.de/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_DE">
+<meta property="og:site_name" content="Recovio">
+<meta property="og:url" content="https://recovio.de/">
+<meta property="og:title" content="Forderungsmanagement, Mahnwesen und Inkasso | Recovio">
+<meta property="og:description" content="Von der ersten Erinnerung bis zum Vollstreckungsbescheid. Registrierter Inkassodienstleister, im Inkasso ohne Vorauszahlung.">
+<meta property="og:image" content="https://recovio.de/opengraph-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Recovio: Forderungsmanagement, Mahnwesen und Inkasso">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#0F1A17">
+<script>try{var t=localStorage.getItem('recovio-theme');if(t==='dark')document.documentElement.dataset.theme='dark'}catch(e){}</script>
+<link rel="preload" href="fonts/HostGrotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="media/hero-poster.jpg">
+<style>
+@font-face{font-family:"Host Grotesk";src:url(fonts/HostGrotesk-latin.woff2) format("woff2");font-weight:300 800;font-style:normal;font-display:swap}
+@font-face{font-family:"Source Serif 4";src:url(fonts/SourceSerif4-latin.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
+
+/* Tokens: light is the default */
+:root{
+  --bg:#F3F4F1;
+  --surface:#FFFFFF;
+  --inset:#F3F4F1;
+  --text:#0F1A17;
+  --text-2:#1D2B27;
+  --muted:#5A6573;
+  --rule:#D8DBD5;
+  --rule-strong:#0F1A17;
+  --band:#0F1A17;
+  --band-2:#1A2A25;
+  --band-text:#FFFFFF;
+  --band-muted:rgba(255,255,255,.7);
+  --band-rule:rgba(255,255,255,.14);
+  --accent:#0E6B4F;
+  --accent-hover:#138560;
+  --accent-soft:#E2EEE8;
+  --accent-ink:#0E6B4F;
+  --mint:#9BE3C2;
+  --mint-2:#BFE3D2;
+  --amber:#A86A12;
+  --amber-soft:#F6EBD9;
+  --red:#A23B32;
+  --red-soft:#F4E1DE;
+  --neutral-soft:#E6E8EB;
+  --shadow:0 30px 60px -24px rgba(15,26,23,.35);
+  --scrim:12,21,18;
+  --sans:"Host Grotesk","Helvetica Neue",Helvetica,Arial,sans-serif;
+  --serif:"Source Serif 4",Georgia,serif;
+  --wrap:1240px;
+  --gutter:clamp(20px,4vw,48px);
+  --nav-h:76px;
+  color-scheme:light;
+}
+:root[data-theme="dark"]{
+  --bg:#0B1310;
+  --surface:#111C18;
+  --inset:#182621;
+  --text:#E7EBEE;
+  --text-2:#D3D9DE;
+  --muted:#98A3AE;
+  --rule:#24352E;
+  --rule-strong:#E7EBEE;
+  --band:#13231E;
+  --band-2:#1B2E28;
+  --band-rule:rgba(255,255,255,.12);
+  --accent:#13875F;
+  --accent-hover:#1A9C6F;
+  --accent-soft:rgba(47,170,124,.16);
+  --accent-ink:#74D6AD;
+  --amber:#E3A653;
+  --amber-soft:rgba(227,166,83,.15);
+  --red:#E58A7F;
+  --red-soft:rgba(229,138,127,.15);
+  --neutral-soft:#22332D;
+  --shadow:0 30px 60px -24px rgba(0,0,0,.7);
+  color-scheme:dark;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:var(--nav-h);-webkit-text-size-adjust:100%}
+body{font-family:var(--sans);color:var(--text);background:var(--bg);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden;transition:background-color .25s,color .25s}
+img,video{display:block;max-width:100%}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--accent-hover);outline-offset:3px;border-radius:6px}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--gutter)}
+.num{font-variant-numeric:tabular-nums}
+.nowrap{white-space:nowrap}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;font-weight:600;font-size:16px;text-decoration:none;transition:background-color .2s,color .2s,border-color .2s}
+.btn-primary{background:var(--accent);color:#fff}
+.btn-light{background:#fff;color:#0F1A17}
+.btn-ghost{border:1px solid rgba(255,255,255,.45);color:#fff}
+.btn-outline{border:1px solid var(--rule-strong);color:var(--text)}
+@media (hover:hover) and (pointer:fine){
+  .btn-primary:hover{background:var(--accent-hover)}
+  .btn-light:hover{background:#E2EEE8}
+  .btn-ghost:hover{border-color:#fff}
+  .btn-outline:hover{background:var(--text);color:var(--bg)}
+}
+
+/* Nav */
+.nav{position:fixed;inset:0 0 auto 0;z-index:50;color:#fff;transition:background-color .25s,color .25s,box-shadow .25s}
+.nav .wrap{display:flex;align-items:center;gap:24px;height:var(--nav-h)}
+.logo{display:flex;align-items:center;text-decoration:none;margin-right:auto;padding-bottom:4px}
+.wordmark{display:block;height:24px;width:auto}
+.nav-links{display:flex;gap:30px;list-style:none;font-size:15px;font-weight:500}
+.nav-links a{text-decoration:none;opacity:.85}
+.nav-tools{display:flex;align-items:center;gap:8px}
+.icon-btn{width:44px;height:44px;border-radius:999px;display:grid;place-items:center;border:1px solid rgba(255,255,255,.35);transition:border-color .2s,background-color .2s}
+.icon-btn svg{width:18px;height:18px}
+.theme-btn .moon{display:block}.theme-btn .sun{display:none}
+[data-theme="dark"] .theme-btn .moon{display:none}[data-theme="dark"] .theme-btn .sun{display:block}
+.nav .nav-cta{min-height:44px;padding:0 20px;font-size:15px;background:#fff;color:#0F1A17}
+.menu-btn{display:none}
+.nav.solid{background:var(--surface);color:var(--text);box-shadow:0 1px 0 var(--rule)}
+.nav.solid .icon-btn{border-color:var(--rule)}
+.nav.solid .nav-cta{background:var(--accent);color:#fff}
+@media (hover:hover) and (pointer:fine){
+  .nav-links a:hover{opacity:1}
+  .icon-btn:hover{border-color:currentColor}
+}
+.menu{display:none}
+
+/* Hero */
+.hero{position:relative;color:#fff;overflow:hidden;background:#0F1A17 url(media/hero-poster.jpg) center/cover}
+.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero::after{content:"";position:absolute;inset:0;background:
+  linear-gradient(90deg,rgba(var(--scrim),.88) 0%,rgba(var(--scrim),.62) 45%,rgba(var(--scrim),.15) 100%),
+  linear-gradient(0deg,rgba(var(--scrim),.78) 0%,rgba(var(--scrim),0) 50%)}
+.hero-inner{position:relative;z-index:2;min-height:max(680px,100svh);display:grid;grid-template-columns:1.25fr .75fr;gap:48px;align-items:end;padding-top:calc(var(--nav-h) + 64px);padding-bottom:72px}
+.hero h1{font-size:clamp(42px,6.4vw,100px);line-height:1;letter-spacing:-.035em;font-weight:600}
+.hero h1 span{display:block}
+@media (min-width:760px){.hero h1 span{white-space:nowrap}}
+.hero-lede{margin-top:28px;font-size:clamp(17px,1.5vw,20px);line-height:1.55;max-width:50ch;color:rgba(255,255,255,.86)}
+.hero-cta{margin-top:36px;display:flex;flex-wrap:wrap;gap:12px}
+.hero-meta{margin-top:52px;display:flex;flex-wrap:wrap;gap:12px 32px;font-size:14px;color:rgba(255,255,255,.75)}
+.hero-meta span{display:flex;align-items:flex-start;gap:8px}
+.hero-meta svg{flex:none;margin-top:3px}
+
+.ticker{justify-self:end;width:100%;max-width:390px;background:rgba(15,26,23,.55);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.16);border-radius:18px;padding:20px 20px 8px}
+.ticker-head{display:flex;justify-content:space-between;align-items:center;font-size:14px;font-weight:600;margin-bottom:6px}
+.live{display:flex;align-items:center;gap:7px;font-weight:500;color:rgba(255,255,255,.75);font-size:13px}
+.live i{width:7px;height:7px;border-radius:50%;background:#59D19F}
+.ticker ul{list-style:none}
+.ticker li{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-top:1px solid rgba(255,255,255,.12);font-size:14px;transition:opacity .5s,transform .5s}
+.ticker li:first-child{border-top:0}
+.ticker li b{display:block;font-weight:600}
+.ticker li small{color:rgba(255,255,255,.65);font-size:13px}
+.ticker .amt{font-weight:600;color:var(--mint);white-space:nowrap;font-variant-numeric:tabular-nums}
+.ticker li.enter{opacity:0;transform:translateY(-8px)}
+
+@media (prefers-reduced-motion:no-preference){
+  .hero h1 span,.hero-lede,.hero-cta,.hero-meta,.ticker{opacity:0;transform:translateY(18px);animation:rise .9s cubic-bezier(.2,.7,.2,1) forwards}
+  .hero h1 span:nth-child(2){animation-delay:.12s}
+  .hero-lede{animation-delay:.3s}.hero-cta{animation-delay:.42s}.hero-meta{animation-delay:.55s}.ticker{animation-delay:.8s}
+}
+@keyframes rise{to{opacity:1;transform:none}}
+
+/* Sections */
+.sec{padding:clamp(80px,11vw,150px) 0}
+.sec-head{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:end;margin-bottom:64px}
+h2{font-size:clamp(34px,4.4vw,60px);line-height:1.04;letter-spacing:-.03em;font-weight:600;text-wrap:balance}
+.sec-head p{color:var(--muted);font-size:19px;max-width:46ch}
+.on-surface{background:var(--surface)}
+
+/* Lifecycle */
+.stages{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--rule-strong)}
+.stage{padding:28px 32px 0 0;display:flex;flex-direction:column}
+.stage+.stage{padding-left:32px;border-left:1px solid var(--rule)}
+.stage-top{display:flex;align-items:baseline;justify-content:space-between;gap:12px;font-size:14px;color:var(--muted)}
+.stage-top b{font-family:var(--serif);font-size:44px;font-weight:400;color:var(--text);line-height:1}
+.stage h3{margin-top:28px;font-size:26px;letter-spacing:-.02em;font-weight:600;line-height:1.15;hyphens:auto}
+.stage>p{margin-top:12px;color:var(--muted);max-width:36ch}
+.stage>p .more{display:block;margin-top:10px}
+.stage-who{align-self:flex-start;margin-top:20px;font-size:13px;font-weight:600;padding:5px 11px;border-radius:999px;background:var(--inset)}
+.stage:nth-child(3) .stage-who{background:var(--text);color:var(--bg)}
+.mock{margin-top:32px;background:var(--inset);border-radius:14px;padding:18px;font-size:14px}
+.mock-title{display:flex;justify-content:space-between;font-weight:600;margin-bottom:6px}
+.mock-title span{font-weight:400;color:var(--muted)}
+.mock-row{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--rule)}
+.mock-row:first-of-type{border-top:0}
+.mock-row>div{flex:1;min-width:0}
+.mock-row small{display:block;color:var(--muted);font-size:12.5px}
+.mock-row .num{min-width:64px;text-align:right}
+.mock-row .pill{min-width:92px;text-align:center}
+.pill{font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;white-space:nowrap}
+.pill-g{background:var(--accent-soft);color:var(--accent-ink)}
+.pill-a{background:var(--amber-soft);color:var(--amber)}
+.pill-r{background:var(--red-soft);color:var(--red)}
+.pill-n{background:var(--neutral-soft);color:var(--muted)}
+.letter{background:var(--surface);border-radius:10px;padding:16px;border:1px solid var(--rule)}
+.letter-from{display:flex;align-items:center;gap:10px;font-size:13px;line-height:1.35}
+.letter-from i{width:30px;height:30px;flex:none;border-radius:8px;background:var(--text);color:var(--bg);display:grid;place-items:center;font-style:normal;font-weight:700;font-size:12px}
+.letter-from span{color:var(--muted)}
+.letter p{margin:14px 0;font-size:14px;color:var(--text-2)}
+.btn-mini{display:inline-block;background:var(--accent);color:#fff;border-radius:8px;padding:7px 12px;font-weight:600;font-size:13px}
+.track{list-style:none;position:relative;padding-left:20px}
+.track::before{content:"";position:absolute;left:5px;top:8px;bottom:8px;width:1px;background:var(--rule)}
+.track li{position:relative;padding:7px 0;display:flex;justify-content:space-between;gap:8px}
+.track li::before{content:"";position:absolute;left:-19px;top:13px;width:9px;height:9px;border-radius:50%;background:var(--accent)}
+.track li.now::before{background:var(--inset);border:2px solid var(--amber)}
+.track .grp{padding:10px 0 2px;color:var(--muted);font-size:12.5px}
+.track .grp::before{display:none}
+
+/* Image band */
+.band{position:relative;height:min(78vh,720px);min-height:420px;overflow:hidden}
+.band img{width:100%;height:100%;object-fit:cover;object-position:center 30%}
+.band-caption{position:absolute;left:0;right:0;bottom:0;color:#fff;padding:160px 0 48px;background:linear-gradient(0deg,rgba(var(--scrim),.92) 0%,rgba(var(--scrim),.7) 45%,rgba(var(--scrim),0) 100%)}
+.band-caption blockquote{font-family:var(--serif);font-size:clamp(24px,3vw,42px);line-height:1.18;letter-spacing:-.01em;max-width:34ch;font-weight:400}
+
+/* Behaviour */
+.signals{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:40px;list-style:none}
+.signals li{font-size:14px;font-weight:500;border:1px solid var(--rule);border-radius:999px;padding:7px 14px;background:var(--surface)}
+.profiles{display:grid;grid-template-columns:320px 1fr;gap:24px;align-items:stretch}
+.tabs{display:flex;flex-direction:column;gap:6px}
+.tab{text-align:left;padding:16px 18px;border-radius:14px;border:1px solid transparent;display:flex;justify-content:space-between;align-items:center;gap:12px;transition:background-color .2s,border-color .2s}
+.tab b{display:block;font-weight:600}
+.tab small{color:var(--muted);font-size:13.5px}
+.tab[aria-selected="true"]{background:var(--surface);border-color:var(--rule)}
+@media (hover:hover) and (pointer:fine){.tab:hover{background:var(--surface)}}
+.panel{background:var(--band);color:var(--band-text);border-radius:22px;padding:clamp(24px,4vw,48px);display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;min-height:380px}
+.panel-kicker{font-size:14px;color:var(--mint-2);font-weight:600}
+.panel h3{margin-top:10px;font-size:clamp(24px,2.6vw,34px);line-height:1.14;letter-spacing:-.02em;font-weight:600}
+.panel p{margin-top:16px;color:var(--band-muted)}
+.msg{background:var(--surface);color:var(--text);border-radius:18px;padding:18px;box-shadow:var(--shadow)}
+.msg-head{display:flex;justify-content:space-between;gap:12px;font-size:13px;color:var(--muted)}
+.msg-head b{color:var(--text)}
+.msg-body{margin-top:12px;background:var(--inset);border-radius:14px 14px 14px 4px;padding:14px;font-size:14.5px}
+.msg-body .btn-mini{margin-top:12px}
+.msg-why{margin-top:12px;font-size:13px;color:var(--muted)}
+
+/* Control */
+.control-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,6vw,96px);align-items:center}
+.control-grid>div>p{margin-top:20px;color:var(--muted);font-size:19px;max-width:44ch}
+.seg{display:inline-flex;margin-top:36px;background:var(--inset);border-radius:999px;padding:5px}
+.seg button{padding:10px 20px;border-radius:999px;font-weight:600;font-size:15px;color:var(--muted);transition:background-color .2s,color .2s}
+.seg button[aria-pressed="true"]{background:var(--text);color:var(--bg)}
+.case{border:1px solid var(--rule);border-radius:22px;padding:clamp(20px,3vw,28px);background:var(--inset)}
+.case-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.case-head b{font-size:18px}
+.case-head small{display:block;color:var(--muted);font-size:14px;margin-top:2px}
+.flow{list-style:none;margin-top:24px}
+.flow li{display:grid;grid-template-columns:64px 1fr auto;gap:14px;align-items:center;padding:14px 0;border-top:1px solid var(--rule);font-size:15px}
+.flow li span:first-child{color:var(--muted);font-variant-numeric:tabular-nums;font-size:14px}
+.case-foot{margin-top:20px;display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--muted)}
+.case-foot svg{flex:none;margin-top:1px}
+
+/* Integrations */
+.integrations{background:var(--band);color:var(--band-text)}
+.integrations .sec-head p{color:var(--band-muted)}
+.int-grid{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--band-rule)}
+.int-col{padding:24px 24px 0 0}
+.int-col+.int-col{padding-left:24px;border-left:1px solid var(--band-rule)}
+.int-col h3{font-size:15px;font-weight:600;color:var(--mint-2)}
+.int-col ul{list-style:none;margin-top:16px;display:grid;gap:8px;font-size:17px;color:rgba(255,255,255,.88)}
+.payout{margin-top:72px;display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between;padding:28px 32px;border-radius:20px;background:var(--band-2)}
+.payout p{font-size:20px;max-width:42ch}
+.payout b{display:block;font-size:clamp(32px,4vw,48px);font-weight:600;letter-spacing:-.02em;color:var(--mint);font-variant-numeric:tabular-nums}
+.payout small{display:block;color:var(--band-muted);font-size:14px;text-align:right}
+
+/* Pricing */
+.price-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.price{background:var(--surface);border:1px solid var(--rule);border-radius:22px;padding:clamp(28px,3.5vw,44px);display:flex;flex-direction:column}
+.price.feature{background:var(--band);color:var(--band-text);border-color:var(--band)}
+.price h3{font-size:20px;font-weight:600}
+.price .big{margin-top:24px;font-size:clamp(52px,6vw,80px);line-height:1;font-weight:600;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.price .big.word{font-size:clamp(40px,4.4vw,60px);padding:10px 0 9px}
+.price .big-sub{margin-top:8px;color:var(--muted)}
+.price.feature .big-sub{color:var(--band-muted)}
+.price ul{list-style:none;margin:32px 0 36px;display:grid;gap:14px}
+.price li{display:flex;gap:12px;align-items:flex-start}
+.price li svg{flex:none;margin-top:4px;color:var(--accent-ink)}
+.price.feature li svg{color:var(--mint)}
+.price .btn{margin-top:auto;align-self:flex-start}
+.price.feature .btn{background:#fff;color:#0F1A17}
+.footnote{margin-top:24px;color:var(--muted);font-size:14px;max-width:80ch}
+
+/* Steps */
+.step-list{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;list-style:none}
+.step-list li{border-top:1px solid var(--rule-strong);padding-top:24px}
+.step-list .n{font-family:var(--serif);font-size:44px;line-height:1}
+.step-list h3{margin-top:20px;font-size:24px;font-weight:600;letter-spacing:-.015em}
+.step-list p{margin-top:10px;color:var(--muted);max-width:36ch}
+.chips{margin-top:18px;display:flex;flex-wrap:wrap;gap:6px}
+.chips span{font-size:13px;font-weight:500;padding:5px 11px;border-radius:999px;background:var(--inset)}
+
+/* Contact */
+.contact{position:relative;color:#fff;overflow:hidden;background:#0F1A17}
+.contact video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.contact::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(var(--scrim),.92) 0%,rgba(var(--scrim),.78) 55%,rgba(var(--scrim),.5) 100%)}
+.contact .wrap{position:relative;z-index:2;display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center;padding-top:clamp(88px,12vw,160px);padding-bottom:clamp(88px,12vw,160px)}
+.contact h2{max-width:13ch}
+.contact .lede{margin-top:24px;font-size:19px;color:rgba(255,255,255,.84);max-width:44ch}
+.person{background:var(--surface);color:var(--text);border-radius:22px;padding:clamp(20px,3vw,28px)}
+.person-top{display:flex;gap:16px;align-items:center}
+.avatar{width:56px;height:56px;flex:none;border-radius:50%;background:var(--accent-soft);color:var(--accent-ink);display:grid;place-items:center;font-weight:700;font-size:18px}
+.person small{display:block;color:var(--muted);font-size:14px}
+.day{margin-top:18px;font-weight:600;font-size:15px}
+.slots{margin-top:12px;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-height:196px;overflow-y:auto}
+.slots button{border:1px solid var(--rule);border-radius:10px;min-height:44px;font-weight:500;font-size:14px;font-variant-numeric:tabular-nums;transition:border-color .2s,background-color .2s}
+.slots button[aria-pressed="true"]{background:var(--text);color:var(--bg);border-color:var(--text)}
+@media (hover:hover) and (pointer:fine){.slots button:hover{border-color:var(--text)}}
+.person .btn{width:100%;margin-top:16px}
+.person-note{margin-top:14px;font-size:13px;color:var(--muted);text-align:center}
+
+
+/* Booking */
+.bk-step{margin-top:22px}
+.bk-month{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.bk-month b{font-size:16px}
+.bk-nav{width:40px;height:40px;border-radius:999px;display:grid;place-items:center;border:1px solid var(--rule)}
+.bk-nav:disabled{opacity:.35;cursor:default}
+.bk-week,.bk-days{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+.bk-week{margin-top:14px;font-size:12px;color:var(--muted)}
+.bk-days{margin-top:6px}
+.bk-days button{height:40px;border-radius:10px;font-size:15px;font-variant-numeric:tabular-nums;color:var(--muted)}
+.bk-days button.has{background:var(--accent-soft);color:var(--accent-ink);font-weight:600}
+.bk-days button[aria-pressed="true"]{background:var(--accent);color:#fff;font-weight:700}
+.bk-days button:disabled{cursor:default;opacity:.55}
+.bk-days .pad{visibility:hidden}
+.bk-days.loading{opacity:.5}
+.bk-go{width:100%;margin-top:16px}
+.bk-go:disabled{opacity:.45;cursor:default}
+.bk-msg{margin-top:12px;font-size:14px;color:var(--muted)}
+.bk-err{color:var(--red)}
+.bk-back{font-size:14px;font-weight:600;color:var(--accent-ink);text-decoration:underline;text-underline-offset:3px}
+.bk-chosen{margin-top:10px;font-weight:600}
+.bk-fields{margin-top:16px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.bk-fields label{display:grid;gap:6px;font-size:13px;font-weight:600;color:var(--muted)}
+.bk-fields .full{grid-column:1/-1}
+.bk-fields input{font:inherit;font-size:16px;font-weight:400;color:var(--text);background:var(--inset);border:1px solid var(--rule);border-radius:10px;height:46px;padding:0 12px}
+.bk-fields input:focus{outline:2px solid var(--accent-hover);outline-offset:1px}
+.bk-fields input[aria-invalid="true"]{border-color:var(--red)}
+.bk-fields .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.bk-done{text-align:center;padding:24px 0 8px;color:var(--accent-ink)}
+.bk-done b{display:block;margin-top:12px;font-size:22px;color:var(--text)}
+.bk-done p{margin-top:8px;color:var(--muted)}
+@media (hover:hover) and (pointer:fine){.bk-days button.has:hover{outline:1px solid var(--accent)}.bk-nav:not(:disabled):hover{border-color:var(--text)}}
+@media (max-width:560px){.bk-fields{grid-template-columns:1fr}}
+
+/* Footer */
+footer{background:var(--bg);padding:72px 0 40px;font-size:14px;color:var(--muted)}
+.foot{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:48px}
+.foot .logo{color:var(--text)}
+.foot h4{font-size:14px;color:var(--text);font-weight:600;margin-bottom:12px}
+.foot ul{list-style:none;display:grid;gap:8px}
+.foot a{text-decoration:none}
+@media (hover:hover) and (pointer:fine){.foot a:hover{color:var(--text)}}
+.reg{margin-top:20px;max-width:40ch}
+.foot-bottom{margin-top:56px;padding-top:24px;border-top:1px solid var(--rule);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+
+
+/* Trust */
+.facts{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--rule-strong)}
+.fact{padding:24px 28px 8px 0;display:flex;flex-direction:column;gap:10px}
+.fact+.fact{padding-left:28px;border-left:1px solid var(--rule)}
+.fact dt{font-size:14px;color:var(--muted)}
+.fact dd{font-size:19px;font-weight:600;line-height:1.3}
+.fact dd span{display:block;margin-top:6px;font-size:15px;font-weight:400;color:var(--muted)}
+.fact a{margin-top:auto;padding-top:8px;font-size:15px;font-weight:600;color:var(--accent-ink);text-underline-offset:3px}
+/* FAQ */
+.faq-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:48px;align-items:start}
+.faq{border-top:1px solid var(--rule-strong)}
+.faq details{border-bottom:1px solid var(--rule)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:24px;padding:22px 0;font-size:19px;font-weight:600}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";flex:none;width:12px;height:12px;margin-top:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);transition:transform .2s}
+.faq details[open] summary::after{transform:rotate(-135deg);margin-top:12px}
+.faq details p{padding:0 0 24px;color:var(--muted);max-width:62ch}
+.more{display:inline-block;margin-top:16px;font-size:15px;font-weight:600;color:var(--accent-ink);text-underline-offset:3px}
+.reg a,.foot a.u{text-decoration:underline;text-underline-offset:3px}
+
+/* Tablet */
+@media (max-width:1060px){
+  .nav-links{display:none}
+  .menu-btn{display:grid}
+  .menu{display:block;position:fixed;inset:var(--nav-h) 0 auto 0;z-index:49;background:var(--surface);color:var(--text);box-shadow:0 1px 0 var(--rule),var(--shadow);padding:8px var(--gutter) 24px;transform:translateY(-8px);opacity:0;visibility:hidden;transition:opacity .2s,transform .2s,visibility .2s}
+  .menu.open{opacity:1;transform:none;visibility:visible}
+  .menu ul{list-style:none}
+  .menu li a{display:block;padding:14px 0;font-size:20px;font-weight:600;text-decoration:none;border-bottom:1px solid var(--rule)}
+  .menu .btn{width:100%;margin-top:20px}
+  .hero-inner{grid-template-columns:1fr;gap:40px}
+  .ticker{justify-self:start}
+  .sec-head{grid-template-columns:1fr;gap:20px;margin-bottom:48px}
+  .stages{grid-template-columns:1fr;border-top:0}
+  .stage,.stage+.stage{padding:28px 0 48px;border-left:0;border-top:1px solid var(--rule-strong)}
+  .stage .mock{max-width:520px}
+  .profiles{grid-template-columns:1fr}
+  .tabs{flex-direction:row;overflow-x:auto;scrollbar-width:none;margin:0 calc(var(--gutter)*-1);padding:0 var(--gutter) 2px;scroll-snap-type:x mandatory}
+  .tabs::-webkit-scrollbar{display:none}
+  .tab{flex:none;scroll-snap-align:start;background:var(--surface);border-color:var(--rule)}
+  .tab[aria-selected="true"]{border-color:var(--rule-strong)}
+  .control-grid{grid-template-columns:1fr}
+  .int-grid{grid-template-columns:repeat(3,1fr)}
+  .int-col,.int-col+.int-col{padding:24px 16px 24px 0;border-left:0;border-bottom:1px solid var(--band-rule)}
+  .contact .wrap{grid-template-columns:1fr}
+  .facts{grid-template-columns:1fr 1fr}
+  .fact,.fact+.fact{padding:24px 16px 24px 0;border-left:0;border-bottom:1px solid var(--rule)}
+  .faq-grid{grid-template-columns:1fr;gap:28px}
+  .person{max-width:520px}
+  .foot{grid-template-columns:1fr 1fr}
+  .foot>div:first-child{grid-column:1/-1}
+}
+@media (max-width:760px){
+  .panel{grid-template-columns:1fr;gap:28px}
+  .price-grid,.step-list{grid-template-columns:1fr}
+  .step-list{gap:40px}
+  .int-grid{grid-template-columns:repeat(2,1fr)}
+  .payout small{text-align:left}
+}
+/* Phone */
+@media (max-width:560px){
+  :root{--nav-h:64px}
+  body{font-size:16px}
+  .nav .wrap{gap:12px}
+  .wordmark{height:21px}
+  .nav .nav-cta{display:none}
+  .hero-inner{padding-bottom:40px}
+  .hero-cta .btn{flex:1 1 100%}
+  .hero-meta{margin-top:36px;gap:10px}
+  .ticker{max-width:none}
+  .ticker li:nth-child(3){display:none}
+  .sec-head p,.control-grid>div>p,.contact .lede{font-size:17px}
+  .stage h3{font-size:24px}
+  .mock{padding:14px}
+  .mock-row .pill{min-width:0}
+  .band{height:70vh}
+  .band-caption{padding-bottom:32px}
+  .seg{display:flex}.seg button{flex:1;padding:10px 6px;font-size:14px}
+  .flow li{grid-template-columns:52px 1fr;gap:4px 12px}
+  .flow li .pill{grid-column:2;justify-self:start}
+  .payout{padding:22px}
+  .payout p{font-size:17px}
+  .price .btn{align-self:stretch}
+  .slots{grid-template-columns:repeat(4,1fr);gap:6px}
+  .slots button{font-size:13px}
+  .foot{grid-template-columns:1fr;gap:32px}
+  .facts{grid-template-columns:1fr}
+  .faq summary{font-size:17px}
+}
+</style>
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Recovio, zum Seitenanfang">
+      <svg class="wordmark" role="img" aria-label="Recovio" viewBox="1.725 0.775 109.375 25.35" height="26" width="112"><g transform="translate(0 25.736)"><path d="M1.7265625 0.0H6.6240234375V-9.49609375C6.6240234375 -12.1357421875 8.1015625 -13.5302734375 10.1103515625 -13.5302734375C10.9404296875 -13.5302734375 11.853515625 -13.4638671875 12.21875 -13.447265625V-17.6142578125C11.8203125 -17.630859375 11.3388671875 -17.6474609375 10.7744140625 -17.6474609375C8.466796875 -17.6474609375 7.138671875 -16.6513671875 6.4912109375 -14.54296875H6.44140625V-17.53125H1.7265625ZM21.5146953125 0.3984375C25.7646953125 0.3984375 29.1514140625 -2.025390625 29.798875 -5.51171875H25.3330546875C24.8848125 -4.150390625 23.5732890625 -3.2705078125 21.664109375 -3.2705078125C19.0908671875 -3.2705078125 17.5967265625 -4.947265625 17.51371875 -7.537109375H29.9814921875V-8.8486328125C29.9814921875 -14.1943359375 26.511765625 -17.9296875 21.3486796875 -17.9296875C16.31840625 -17.9296875 12.749070312499999 -14.0947265625 12.749070312499999 -8.7490234375C12.749070312499999 -3.419921875 16.2021953125 0.3984375 21.5146953125 0.3984375ZM17.546921875 -10.658203125C17.812546875 -12.849609375 19.2568828125 -14.2109375 21.4482890625 -14.2109375C23.656296875 -14.2109375 25.117234375 -12.849609375 25.3662578125 -10.658203125ZM39.8916953125 0.3984375C44.556734375 0.3984375 47.91025 -2.5400390625 48.1260703125 -6.5908203125H43.361421875C43.0459921875 -4.748046875 41.9336875 -3.552734375 39.9581015625 -3.552734375C37.5010703125 -3.552734375 36.02353125 -5.5615234375 36.02353125 -8.7490234375C36.02353125 -11.953125 37.48446875 -13.978515625 39.9581015625 -13.978515625C41.9170859375 -13.978515625 43.1456015625 -12.7666015625 43.394625 -10.9736328125H48.1260703125C47.810640625 -15.0576171875 44.5069296875 -17.9296875 39.8916953125 -17.9296875C34.629 -17.9296875 31.092867187499998 -14.177734375 31.092867187499998 -8.7490234375C31.092867187499998 -3.3203125 34.6123984375 0.3984375 39.8916953125 0.3984375ZM58.11928125 0.3984375C63.4483828125 0.3984375 67.0343203125 -3.25390625 67.0343203125 -8.7490234375C67.0343203125 -14.244140625 63.4483828125 -17.9296875 58.11928125 -17.9296875C52.80678125 -17.9296875 49.22084375 -14.244140625 49.22084375 -8.7490234375C49.22084375 -3.25390625 52.80678125 0.3984375 58.11928125 0.3984375ZM58.11928125 -3.5693359375C55.7452578125 -3.5693359375 54.1515078125 -5.4951171875 54.1515078125 -8.7490234375C54.1515078125 -12.01953125 55.761859375 -13.9619140625 58.11928125 -13.9619140625C60.4933046875 -13.9619140625 62.10365625 -12.01953125 62.10365625 -8.7490234375C62.10365625 -5.4951171875 60.50990625 -3.5693359375 58.11928125 -3.5693359375ZM73.3253828125 0.0H78.7706953125L85.2785078125 -17.53125H80.1984296875L77.3429609375 -8.865234375C76.927921875 -7.4873046875 76.5128828125 -6.0927734375 76.1144453125 -4.71484375C75.7160078125 -6.0927734375 75.30096875 -7.4873046875 74.8527265625 -8.865234375L71.9640546875 -17.53125H66.834171875ZM86.43968749999999 0.0H91.33714843749999V-17.53125H86.43968749999999ZM88.88011718749999 -19.7392578125C90.49046874999999 -19.7392578125 91.66917968749999 -20.8515625 91.66917968749999 -22.345703125C91.66917968749999 -23.83984375 90.49046874999999 -24.9521484375 88.88011718749999 -24.9521484375C87.26976562499999 -24.9521484375 86.09105468749999 -23.83984375 86.09105468749999 -22.345703125C86.09105468749999 -20.8515625 87.26976562499999 -19.7392578125 88.88011718749999 -19.7392578125Z" fill="currentColor"></path><path d="M111.08 -8.299A8.907 8.907 0 1 1 101.719 -17.66A2.4 2.4 0 0 1 101.97 -12.867A4.107 4.107 0 1 0 106.287 -8.551A2.4 2.4 0 0 1 111.08 -8.299Z" fill="currentColor"></path><path d="M105.574 -14.555a2.4 2.4 0 1 0 4.8 0a2.4 2.4 0 1 0 -4.8 0Z" fill="#0E6B4F"></path></g></svg>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#leistungen">Leistungen</a></li>
+      <li><a href="#vorgehen">Vorgehen</a></li>
+      <li><a href="#anbindung">Anbindung</a></li>
+      <li><a href="#preise">Preise</a></li>
+      <li><a href="#aufsicht">Aufsicht</a></li>
+    </ul>
+    <div class="nav-tools">
+      <button class="icon-btn theme-btn" id="themeBtn" type="button" aria-label="Dunkles Design aktivieren">
+        <svg class="moon" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M16.5 12.3A7 7 0 0 1 7.7 3.5a7 7 0 1 0 8.8 8.8Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+        <svg class="sun" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="3.6" stroke="currentColor" stroke-width="1.6"/><path d="M10 1.8v2M10 16.2v2M1.8 10h2M16.2 10h2M4.2 4.2l1.4 1.4M14.4 14.4l1.4 1.4M4.2 15.8l1.4-1.4M14.4 5.6l1.4-1.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      </button>
+      <a class="btn nav-cta" href="#demo">Demo vereinbaren</a>
+      <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="Menü öffnen" aria-expanded="false" aria-controls="menu">
+        <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 7h14M3 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<nav class="menu" id="menu" aria-label="Hauptmenü">
+  <ul>
+    <li><a href="#leistungen">Leistungen</a></li>
+    <li><a href="#vorgehen">Vorgehen</a></li>
+    <li><a href="#anbindung">Anbindung</a></li>
+    <li><a href="#preise">Preise</a></li>
+    <li><a href="#aufsicht">Registrierung und Aufsicht</a></li>
+    <li><a href="#fragen">Häufige Fragen</a></li>
+  </ul>
+  <a class="btn btn-primary" href="#demo">Demo vereinbaren</a>
+</nav>
+
+<main id="top">
+<section class="hero" aria-label="Einleitung">
+  <video autoplay muted loop playsinline preload="auto" poster="media/hero-poster.jpg" aria-hidden="true">
+    <source src="media/hero.mp4" type="video/mp4">
+  </video>
+  <div class="wrap hero-inner">
+    <div>
+      <h1><span>Ihr Geld gehört</span><span>auf Ihr Konto.</span></h1>
+      <p class="hero-lede">Recovio kümmert sich um offene Rechnungen: von der Zahlungserinnerung über die Mahnung bis zum Inkasso und gerichtlichen Mahnverfahren. Die KI übernimmt die Routine, über jeden weitreichenden Schritt entscheidet ein Mensch.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#demo">Demo vereinbaren</a>
+        <a class="btn btn-ghost" href="#leistungen">Leistungen ansehen</a>
+      </div>
+      <div class="hero-meta">
+        <span><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 1.5 2.5 3.8v3.7c0 3.2 2.3 6 5.5 7 3.2-1 5.5-3.8 5.5-7V3.8z" stroke="currentColor" stroke-width="1.3"/><path d="m5.5 8 1.8 1.8 3.2-3.3" stroke="currentColor" stroke-width="1.3"/></svg>Registriert nach § 10 RDG, Aufsicht: Bundesamt für Justiz</span>
+        <span><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="6.5" stroke="currentColor" stroke-width="1.3"/><path d="M5.5 8h5" stroke="currentColor" stroke-width="1.3"/></svg>Im Inkasso keine Vorauszahlung</span>
+      </div>
+    </div>
+    <aside class="ticker" aria-label="Beispiel für Zahlungseingänge">
+      <div class="ticker-head">Zahlungseingänge<span class="live"><i></i>Heute</span></div>
+      <ul id="ticker">
+        <li><div><b>Nordwerk Logistik AG</b><small>Nach Vollstreckungsbescheid</small></div><span class="amt">+18.940,00&nbsp;€</span></li>
+        <li><div><b>Hoffmann Bau GmbH</b><small>Nach der ersten Erinnerung</small></div><span class="amt">+4.820,00&nbsp;€</span></li>
+        <li><div><b>Lena W., Privatkundin</b><small>Rate 2 von 6</small></div><span class="amt">+145,00&nbsp;€</span></li>
+      </ul>
+    </aside>
+  </div>
+</section>
+
+<section class="sec on-surface" id="leistungen">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Ein Ansprechpartner von der Rechnung bis zum Titel.</h2>
+      <p>Sie müssen den Dienstleister nicht wechseln, wenn es ernst wird. Ihre Kunden erleben vom ersten Hinweis bis zum Inkassoschreiben einen einheitlichen Ton.</p>
+    </div>
+    <div class="stages">
+      <article class="stage">
+        <div class="stage-top"><b>1</b>Ab Rechnungsstellung</div>
+        <h3>Forderungs&shy;management</h3>
+        <p>Wir behalten offene Posten im Blick, erinnern vor der Fälligkeit und ordnen Zahlungseingänge automatisch zu.</p>
+        <span class="stage-who">In Ihrem Namen</span>
+        <div class="mock">
+          <div class="mock-title">Offene Posten <span>Heute</span></div>
+          <div class="mock-row"><div>Hoffmann Bau<small>RE-0142</small></div><span class="num">4.820&nbsp;€</span><span class="pill pill-n">fällig in 3 Tagen</span></div>
+          <div class="mock-row"><div>Keller KG<small>RE-0139</small></div><span class="num">1.250&nbsp;€</span><span class="pill pill-g">zugeordnet</span></div>
+          <div class="mock-row"><div>Weber Fotografie<small>RE-0131</small></div><span class="num">890&nbsp;€</span><span class="pill pill-a">überfällig</span></div>
+        </div>
+      </article>
+      <article class="stage">
+        <div class="stage-top"><b>2</b>Ab Fälligkeit</div>
+        <h3>Kaufmännisches Mahnwesen</h3>
+        <p>Zahlungserinnerungen und Mahnungen mit Ihrem Logo und Absender, per E-Mail, SMS, Messenger oder Brief. <a class="more" href="https://recovio.de/mahnwesen">Mehr zum Mahnwesen</a></p>
+        <span class="stage-who">In Ihrem Namen</span>
+        <div class="mock">
+          <div class="letter">
+            <div class="letter-from"><i>MG</i><div><b>Muster GmbH</b><br><span>buchhaltung@muster.de</span></div></div>
+            <p>Sehr geehrter Herr Hoffmann, für die Rechnung RE-0142 über 4.820,00&nbsp;€ haben wir bisher keinen Zahlungseingang verbucht. Falls Sie bereits überwiesen haben, betrachten Sie diese Nachricht bitte als gegenstandslos.</p>
+            <span class="btn-mini">Jetzt bezahlen</span>
+          </div>
+        </div>
+      </article>
+      <article class="stage">
+        <div class="stage-top"><b>3</b>Wenn Mahnungen nicht reichen</div>
+        <h3>Inkasso</h3>
+        <p>Außergerichtlich und gerichtlich: vom Inkassoschreiben bis zum Vollstreckungsbescheid. <a class="more" href="https://recovio.de/inkasso">Mehr zum Inkasso</a></p>
+        <span class="stage-who">Durch Recovio</span>
+        <div class="mock">
+          <ul class="track">
+            <li class="grp">Außergerichtlich</li>
+            <li>Inkassoschreiben zugestellt</li>
+            <li>Ratenangebot abgelehnt</li>
+            <li class="grp">Gerichtlich</li>
+            <li>Mahnbescheid zugestellt</li>
+            <li class="now">Vollstreckungsbescheid <span class="pill pill-a">beantragt</span></li>
+          </ul>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band" aria-label="Arbeitsweise">
+  <img src="media/team.jpg" alt="Geschäftsführung im Besprechungsraum" loading="lazy" width="1600" height="900">
+  <div class="band-caption">
+    <div class="wrap">
+      <blockquote>Die KI schreibt die Erinnerungen. Ob ein Fall vor Gericht geht, entscheidet ein Mensch.</blockquote>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="vorgehen">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Bevor wir mahnen, klären wir, warum nicht gezahlt wird.</h2>
+      <p>Die KI wertet aus, ob Nachrichten geöffnet werden, wann jemand zahlt und auf welchem Kanal er reagiert. Daraus ergeben sich Kanal, Zeitpunkt und Ton für jeden einzelnen Fall.</p>
+    </div>
+    <ul class="signals" aria-label="Signale, die wir auswerten">
+      <li>Öffnet Nachrichten</li><li>Zahlt zum Monatsende</li><li>Reagiert auf SMS</li><li>Bricht Raten ab</li>
+    </ul>
+    <div class="profiles">
+      <div class="tabs" role="tablist" aria-label="Beispiele für Schuldnerprofile">
+        <button class="tab" role="tab" aria-selected="true" aria-controls="panel" data-i="0"><span><b>Sabine Krüger</b><small>Inhaberin eines Fitnessstudios</small></span><span class="pill pill-n">Vergessen</span></button>
+        <button class="tab" role="tab" aria-selected="false" aria-controls="panel" data-i="1"><span><b>Tim Becker</b><small>Privatkunde</small></span><span class="pill pill-a">Nicht erreichbar</span></button>
+        <button class="tab" role="tab" aria-selected="false" aria-controls="panel" data-i="2"><span><b>Lena Wagner</b><small>Privatkundin</small></span><span class="pill pill-a">Kann nicht zahlen</span></button>
+        <button class="tab" role="tab" aria-selected="false" aria-controls="panel" data-i="3"><span><b>Julia Brenner</b><small>Nordwerk Logistik AG</small></span><span class="pill pill-r">Verweigert</span></button>
+      </div>
+      <div class="panel" role="tabpanel" id="panel" aria-live="polite">
+        <div>
+          <div class="panel-kicker" id="p-kicker"></div>
+          <h3 id="p-title"></h3>
+          <p id="p-text"></p>
+        </div>
+        <div class="msg">
+          <div class="msg-head"><b id="p-from"></b><span id="p-time"></span></div>
+          <div class="msg-body"><span id="p-msg"></span><br><span class="btn-mini" id="p-btn"></span></div>
+          <div class="msg-why" id="p-why"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec on-surface">
+  <div class="wrap control-grid">
+    <div>
+      <h2>Sie legen die Regeln fest.</h2>
+      <p>Sie bestimmen Ton, Kanäle, Fristen und Freigaben. Die KI hält sich daran und meldet sich, wenn ein Fall eine Entscheidung braucht. Den Schritt vor Gericht geben immer Sie frei.</p>
+      <div class="seg" role="group" aria-label="Mahnprofil wählen">
+        <button type="button" aria-pressed="false" data-p="0">Behutsam</button>
+        <button type="button" aria-pressed="true" data-p="1">Ausgewogen</button>
+        <button type="button" aria-pressed="false" data-p="2">Konsequent</button>
+      </div>
+    </div>
+    <div class="case">
+      <div class="case-head">
+        <div><b>Hoffmann Bau GmbH</b><small class="num">RE-2026-0142, 4.820,00&nbsp;€</small></div>
+        <span class="pill pill-g">Aktiv</span>
+      </div>
+      <ol class="flow" id="flow"></ol>
+      <div class="case-foot">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><circle cx="9" cy="6" r="3" stroke="currentColor" stroke-width="1.4"/><path d="M3 16c.8-3 3.3-4.5 6-4.5s5.2 1.5 6 4.5" stroke="currentColor" stroke-width="1.4"/></svg>
+        <span>Ihren Ablauf richten wir in einem kurzen Gespräch mit Ihnen ein.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec integrations" id="anbindung">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Anbindung an Buchhaltung, ERP und Shop.</h2>
+      <p>Offene Rechnungen kommen automatisch zu uns, ohne Abtippen und ohne Excel-Listen per E-Mail. Eingegangene Zahlungen überweisen wir direkt auf Ihr Konto.</p>
+    </div>
+    <div class="int-grid">
+      <div class="int-col"><h3>Buchhaltung</h3><ul><li>DATEV</li><li>Lexware Office</li><li>sevdesk</li><li>Billomat</li><li>Zoho Books</li></ul></div>
+      <div class="int-col"><h3>ERP</h3><ul><li>SAP</li><li>Microsoft Dynamics 365</li><li>Odoo</li><li>Xentral</li><li>weclapp</li></ul></div>
+      <div class="int-col"><h3>Onlinehandel</h3><ul><li>Shopify</li><li>Shopware</li><li>WooCommerce</li><li>JTL</li></ul></div>
+      <div class="int-col"><h3>Zahlung und CRM</h3><ul><li>Stripe</li><li>PayPal</li><li>GoCardless</li><li>Salesforce</li><li>HubSpot</li></ul></div>
+      <div class="int-col"><h3>Weitere Wege</h3><ul><li>CSV- und Excel-Import</li><li>REST-API und Webhooks</li><li>Manuelle Erfassung</li></ul></div>
+    </div>
+    <div class="payout">
+      <p>Zahlungen werden zugeordnet und an Sie ausgezahlt. Den Stand jedes Falls sehen Sie jederzeit im Portal.</p>
+      <div><b class="num">6.960,00&nbsp;€</b><small>bereit zur Auszahlung</small></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="preise">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Im Inkasso zahlen Sie nichts im Voraus.</h2>
+      <p>Unsere Inkassovergütung machen wir als Verzugsschaden beim Schuldner geltend. Für Forderungsmanagement und Mahnwesen erstellen wir Ihnen ein Angebot nach Volumen.</p>
+    </div>
+    <div class="price-grid">
+      <article class="price feature">
+        <h3>Inkasso</h3>
+        <div class="big">0,00&nbsp;€</div>
+        <div class="big-sub">Vorauszahlung*</div>
+        <ul>
+          <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m3 8.5 3 3 7-7" stroke="currentColor" stroke-width="1.6"/></svg>Die Inkassokosten trägt der Schuldner als Verzugsschaden</li>
+          <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m3 8.5 3 3 7-7" stroke="currentColor" stroke-width="1.6"/></svg>Abrechnung je Akte, nachvollziehbar aufgeschlüsselt</li>
+          <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m3 8.5 3 3 7-7" stroke="currentColor" stroke-width="1.6"/></svg>Mahnablauf und Portal inklusive</li>
+        </ul>
+        <a class="btn" href="#demo">Forderung übergeben</a>
+      </article>
+      <article class="price">
+        <h3>Forderungsmanagement und Mahnwesen</h3>
+        <div class="big word">Auf Anfrage</div>
+        <div class="big-sub">Preis nach Volumen und Umfang</div>
+        <ul>
+          <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m3 8.5 3 3 7-7" stroke="currentColor" stroke-width="1.6"/></svg>Offene Posten im Blick, Zahlungen automatisch zugeordnet</li>
+          <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m3 8.5 3 3 7-7" stroke="currentColor" stroke-width="1.6"/></svg>Mahnungen in Ihrem Namen per E-Mail, SMS, Messenger und Brief</li>
+          <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m3 8.5 3 3 7-7" stroke="currentColor" stroke-width="1.6"/></svg>Übergabe ins Inkasso mit einem Klick</li>
+        </ul>
+        <a class="btn btn-outline" href="#demo">Angebot anfordern</a>
+      </article>
+    </div>
+    <p class="footnote">* Sie leisten keine Vorauszahlung auf unsere Inkassovergütung. Wir machen sie zusammen mit Ihrer Forderung als Verzugsschaden beim Schuldner geltend.</p>
+  </div>
+</section>
+
+<section class="sec on-surface">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>So starten Sie.</h2>
+      <p>Ohne Einführungsprojekt. Sie übergeben Ihre ersten Forderungen, sobald der Mahnablauf eingerichtet ist.</p>
+    </div>
+    <ol class="step-list">
+      <li><span class="n">1</span><h3>Forderungen übergeben</h3><p>Einzeln anlegen, als CSV hochladen oder per Schnittstelle aus Ihrem System übertragen.</p><div class="chips"><span>DATEV</span><span>CSV</span><span>API</span><span>Manuell</span></div></li>
+      <li><span class="n">2</span><h3>Mahnablauf festlegen</h3><p>Ton, Kanäle, Fristen, Ratenregeln und Freigaben legen wir gemeinsam in einem kurzen Gespräch fest.</p><div class="chips"><span>E-Mail</span><span>SMS</span><span>Messenger</span><span>Brief</span></div></li>
+      <li><span class="n">3</span><h3>Geld erhalten</h3><p>Zahlungen werden zugeordnet und an Sie ausgezahlt. Den Stand jedes Falls sehen Sie im Portal.</p><div class="chips"><span>Zuordnung</span><span>Auszahlung</span><span>Fallstatus</span></div></li>
+    </ol>
+  </div>
+</section>
+
+<section class="sec on-surface" id="aufsicht">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Sie können uns überprüfen.</h2>
+      <p>Wer in Deutschland Forderungen einzieht, braucht eine Registrierung nach dem Rechtsdienstleistungsgesetz und steht unter staatlicher Aufsicht. Unsere Angaben finden Sie in den öffentlichen Registern.</p>
+    </div>
+    <dl class="facts">
+      <div class="fact"><dt>Registrierung</dt><dd>Inkassodienstleister nach § 10 Abs. 1 Nr. 1 RDG<span>Aktenzeichen 2026 0004 7436</span></dd><a href="https://www.rechtsdienstleistungsregister.de/" target="_blank" rel="noopener">Im Rechtsdienstleistungsregister prüfen</a></div>
+      <div class="fact"><dt>Aufsicht</dt><dd>Bundesamt für Justiz<span>Zuständige Aufsichtsbehörde für Inkassodienstleister</span></dd><a href="https://www.bundesjustizamt.de/" target="_blank" rel="noopener">Zum Bundesamt für Justiz</a></div>
+      <div class="fact"><dt>Handelsregister</dt><dd>Recovio GmbH<span>Amtsgericht München, HRB 316125</span></dd><a href="https://www.handelsregister.de/" target="_blank" rel="noopener">Im Handelsregister prüfen</a></div>
+      <div class="fact"><dt>Sitz</dt><dd>Adalbertstraße 56<span>80799 München</span></dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="sec" id="fragen">
+  <div class="wrap faq-grid">
+    <h2>Häufige Fragen</h2>
+    <div class="faq">
+      <details><summary>Was kostet Inkasso bei Recovio?</summary><p>Sie leisten keine Vorauszahlung. Unsere Inkassovergütung machen wir zusammen mit Ihrer Forderung als Verzugsschaden beim Schuldner geltend. Die Abrechnung erfolgt je Akte und ist nachvollziehbar aufgeschlüsselt.</p></details>
+      <details><summary>Was ist der Unterschied zwischen Mahnwesen und Inkasso?</summary><p>Im kaufmännischen Mahnwesen erinnern und mahnen wir in Ihrem Namen, mit Ihrem Logo und Absender. Reicht das nicht, übernimmt Recovio als registrierter Inkassodienstleister den Fall im eigenen Namen, außergerichtlich und bei Bedarf im gerichtlichen Mahnverfahren.</p></details>
+      <details><summary>Ist Recovio ein registrierter Inkassodienstleister?</summary><p>Ja. Recovio ist nach § 10 Abs. 1 Nr. 1 RDG registriert, Aktenzeichen 2026 0004 7436. Zuständige Aufsichtsbehörde ist das Bundesamt für Justiz. Die Registrierung können Sie im Rechtsdienstleistungsregister nachprüfen.</p></details>
+      <details><summary>Entscheidet die KI, ob ein Fall vor Gericht geht?</summary><p>Nein. Die KI wählt Kanal, Zeitpunkt und Ton für Erinnerungen und Mahnungen. Weitreichende Schritte wie das gerichtliche Mahnverfahren gibt immer ein Mensch frei, und den Schritt vor Gericht bestätigen Sie selbst.</p></details>
+      <details><summary>Welche Systeme können angebunden werden?</summary><p>Unter anderem DATEV, Lexware Office, sevdesk, SAP, Microsoft Dynamics 365, Odoo, Xentral, weclapp, Shopify, Shopware, WooCommerce, JTL, Stripe, PayPal und GoCardless. Alternativ übergeben Sie Forderungen per CSV, über die REST-API oder manuell.</p></details>
+      <details><summary>Wie schnell kann ich starten?</summary><p>Es gibt kein Einführungsprojekt. Wir legen Ton, Kanäle, Fristen und Freigaben in einem kurzen Gespräch fest. Danach übergeben Sie Ihre ersten Forderungen.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="demo">
+  <video muted loop playsinline preload="none" aria-hidden="true"><source src="media/meeting.mp4" type="video/mp4"></video>
+  <div class="wrap">
+    <div>
+      <h2>Sprechen wir über Ihre offenen Posten.</h2>
+      <p class="lede">In 25 Minuten per Video zeigen wir Ihnen Recovio und skizzieren mit Ihnen Ihren Mahnablauf. Kostenlos und unverbindlich. Wählen Sie einfach einen freien Termin.</p>
+    </div>
+    <div class="person" id="bk">
+      <div class="person-top">
+        <div class="avatar" aria-hidden="true">VN</div>
+        <div><b>Victor Neumann</b><small>Geschäftsführer und Mitgründer</small></div>
+      </div>
+
+      <div class="bk-step" id="bkPick">
+        <div class="bk-month">
+          <button type="button" class="bk-nav" id="bkPrev" aria-label="Vorheriger Monat"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" aria-hidden="true"><path d="M10 3 5 8l5 5" stroke="currentColor" stroke-width="1.6"/></svg></button>
+          <b id="bkMonth" aria-live="polite">Termine werden geladen</b>
+          <button type="button" class="bk-nav" id="bkNext" aria-label="Nächster Monat"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" aria-hidden="true"><path d="m6 3 5 5-5 5" stroke="currentColor" stroke-width="1.6"/></svg></button>
+        </div>
+        <div class="bk-week" aria-hidden="true"><span>Mo</span><span>Di</span><span>Mi</span><span>Do</span><span>Fr</span><span>Sa</span><span>So</span></div>
+        <div class="bk-days" id="bkDays" role="group" aria-label="Tag wählen"></div>
+        <div class="day" id="bkDayLabel"></div>
+        <div class="slots" id="bkSlots" role="group" aria-label="Uhrzeit wählen"></div>
+        <p class="bk-msg" id="bkPickMsg" hidden></p>
+        <button type="button" class="btn btn-primary bk-go" id="bkNextStep" disabled>Weiter</button>
+        <p class="person-note">25 Minuten per Video. Alle Zeiten in MEZ (Berlin).</p>
+      </div>
+
+      <form class="bk-step" id="bkForm" hidden novalidate>
+        <button type="button" class="bk-back" id="bkBack">Anderen Termin wählen</button>
+        <p class="bk-chosen" id="bkChosen"></p>
+        <div class="bk-fields">
+          <label>Vorname<input name="vorname" autocomplete="given-name" required></label>
+          <label>Nachname<input name="nachname" autocomplete="family-name" required></label>
+          <label class="full">Unternehmen<input name="firma" autocomplete="organization" required></label>
+          <label class="full">Geschäftliche E-Mail<input name="email" type="email" autocomplete="email" required></label>
+          <label class="full">Telefon<input name="telefon" type="tel" autocomplete="tel" required></label>
+          <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+        </div>
+        <p class="bk-msg bk-err" id="bkErr" role="alert" hidden></p>
+        <button type="submit" class="btn btn-primary bk-go" id="bkSubmit">Termin buchen</button>
+        <p class="person-note">Sie erhalten eine Bestätigung mit Videolink per E-Mail.</p>
+      </form>
+
+      <div class="bk-step bk-done" id="bkDone" hidden tabindex="-1">
+        <svg width="40" height="40" viewBox="0 0 40 40" fill="none" aria-hidden="true"><circle cx="20" cy="20" r="19" stroke="currentColor" stroke-width="1.5"/><path d="m12 20.5 5.5 5.5L28 15" stroke="currentColor" stroke-width="2"/></svg>
+        <b>Termin gebucht</b>
+        <p id="bkDoneText"></p>
+      </div>
+    </div>
+  </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <a class="logo" href="#top"><svg class="wordmark" role="img" aria-label="Recovio" viewBox="1.725 0.775 109.375 25.35" height="26" width="112"><g transform="translate(0 25.736)"><path d="M1.7265625 0.0H6.6240234375V-9.49609375C6.6240234375 -12.1357421875 8.1015625 -13.5302734375 10.1103515625 -13.5302734375C10.9404296875 -13.5302734375 11.853515625 -13.4638671875 12.21875 -13.447265625V-17.6142578125C11.8203125 -17.630859375 11.3388671875 -17.6474609375 10.7744140625 -17.6474609375C8.466796875 -17.6474609375 7.138671875 -16.6513671875 6.4912109375 -14.54296875H6.44140625V-17.53125H1.7265625ZM21.5146953125 0.3984375C25.7646953125 0.3984375 29.1514140625 -2.025390625 29.798875 -5.51171875H25.3330546875C24.8848125 -4.150390625 23.5732890625 -3.2705078125 21.664109375 -3.2705078125C19.0908671875 -3.2705078125 17.5967265625 -4.947265625 17.51371875 -7.537109375H29.9814921875V-8.8486328125C29.9814921875 -14.1943359375 26.511765625 -17.9296875 21.3486796875 -17.9296875C16.31840625 -17.9296875 12.749070312499999 -14.0947265625 12.749070312499999 -8.7490234375C12.749070312499999 -3.419921875 16.2021953125 0.3984375 21.5146953125 0.3984375ZM17.546921875 -10.658203125C17.812546875 -12.849609375 19.2568828125 -14.2109375 21.4482890625 -14.2109375C23.656296875 -14.2109375 25.117234375 -12.849609375 25.3662578125 -10.658203125ZM39.8916953125 0.3984375C44.556734375 0.3984375 47.91025 -2.5400390625 48.1260703125 -6.5908203125H43.361421875C43.0459921875 -4.748046875 41.9336875 -3.552734375 39.9581015625 -3.552734375C37.5010703125 -3.552734375 36.02353125 -5.5615234375 36.02353125 -8.7490234375C36.02353125 -11.953125 37.48446875 -13.978515625 39.9581015625 -13.978515625C41.9170859375 -13.978515625 43.1456015625 -12.7666015625 43.394625 -10.9736328125H48.1260703125C47.810640625 -15.0576171875 44.5069296875 -17.9296875 39.8916953125 -17.9296875C34.629 -17.9296875 31.092867187499998 -14.177734375 31.092867187499998 -8.7490234375C31.092867187499998 -3.3203125 34.6123984375 0.3984375 39.8916953125 0.3984375ZM58.11928125 0.3984375C63.4483828125 0.3984375 67.0343203125 -3.25390625 67.0343203125 -8.7490234375C67.0343203125 -14.244140625 63.4483828125 -17.9296875 58.11928125 -17.9296875C52.80678125 -17.9296875 49.22084375 -14.244140625 49.22084375 -8.7490234375C49.22084375 -3.25390625 52.80678125 0.3984375 58.11928125 0.3984375ZM58.11928125 -3.5693359375C55.7452578125 -3.5693359375 54.1515078125 -5.4951171875 54.1515078125 -8.7490234375C54.1515078125 -12.01953125 55.761859375 -13.9619140625 58.11928125 -13.9619140625C60.4933046875 -13.9619140625 62.10365625 -12.01953125 62.10365625 -8.7490234375C62.10365625 -5.4951171875 60.50990625 -3.5693359375 58.11928125 -3.5693359375ZM73.3253828125 0.0H78.7706953125L85.2785078125 -17.53125H80.1984296875L77.3429609375 -8.865234375C76.927921875 -7.4873046875 76.5128828125 -6.0927734375 76.1144453125 -4.71484375C75.7160078125 -6.0927734375 75.30096875 -7.4873046875 74.8527265625 -8.865234375L71.9640546875 -17.53125H66.834171875ZM86.43968749999999 0.0H91.33714843749999V-17.53125H86.43968749999999ZM88.88011718749999 -19.7392578125C90.49046874999999 -19.7392578125 91.66917968749999 -20.8515625 91.66917968749999 -22.345703125C91.66917968749999 -23.83984375 90.49046874999999 -24.9521484375 88.88011718749999 -24.9521484375C87.26976562499999 -24.9521484375 86.09105468749999 -23.83984375 86.09105468749999 -22.345703125C86.09105468749999 -20.8515625 87.26976562499999 -19.7392578125 88.88011718749999 -19.7392578125Z" fill="currentColor"></path><path d="M111.08 -8.299A8.907 8.907 0 1 1 101.719 -17.66A2.4 2.4 0 0 1 101.97 -12.867A4.107 4.107 0 1 0 106.287 -8.551A2.4 2.4 0 0 1 111.08 -8.299Z" fill="currentColor"></path><path d="M105.574 -14.555a2.4 2.4 0 1 0 4.8 0a2.4 2.4 0 1 0 -4.8 0Z" fill="#0E6B4F"></path></g></svg></a>
+        <p class="reg">Registrierter Inkassodienstleister gemäß § 10 Abs. 1 Nr. 1 RDG. Aktenzeichen <a href="https://www.rechtsdienstleistungsregister.de/" target="_blank" rel="noopener">2026 0004 7436</a>. Aufsichtsbehörde: <a href="https://www.bundesjustizamt.de/" target="_blank" rel="noopener">Bundesamt für Justiz</a>.</p>
+      </div>
+      <div><h4>Leistungen</h4><ul><li><a href="#leistungen">Forderungsmanagement</a></li><li><a href="https://recovio.de/mahnwesen">Mahnwesen</a></li><li><a href="https://recovio.de/inkasso">Inkasso</a></li><li><a href="https://recovio.de/gerichtliches-mahnverfahren">Gerichtliches Mahnverfahren</a></li></ul></div>
+      <div><h4>Unternehmen</h4><ul><li><a href="#aufsicht">Registrierung und Aufsicht</a></li><li><a href="#fragen">Häufige Fragen</a></li><li><a href="#demo">Demo vereinbaren</a></li><li><a href="https://recovio.de/impressum">Impressum</a></li><li><a href="https://recovio.de/datenschutz">Datenschutz</a></li></ul></div>
+    </div>
+    <div class="foot-bottom"><span>© 2026 Recovio GmbH, Amtsgericht München, HRB 316125</span><span>Bildmaterial: Pexels</span></div>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const $ = id => document.getElementById(id);
+  const root = document.documentElement;
+
+  // Theme toggle (light by default, saved per visitor)
+  const themeBtn = $('themeBtn');
+  const syncTheme = () => {
+    const dark = root.dataset.theme === 'dark';
+    themeBtn.setAttribute('aria-label', dark ? 'Helles Design aktivieren' : 'Dunkles Design aktivieren');
+    themeBtn.setAttribute('aria-pressed', dark);
+  };
+  themeBtn.addEventListener('click', () => {
+    root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    try { localStorage.setItem('recovio-theme', root.dataset.theme); } catch (e) {}
+    syncTheme();
+  });
+  syncTheme();
+
+  // Nav: transparent over the hero, solid after
+  const nav = $('nav'), hero = document.querySelector('.hero');
+  let pastHero = false, menuOpen = false;
+  const syncNav = () => nav.classList.toggle('solid', pastHero || menuOpen);
+  new IntersectionObserver(([e]) => { pastHero = !e.isIntersecting; syncNav(); }, { rootMargin: '-80px 0px 0px 0px', threshold: 0 })
+    .observe(document.querySelector('.hero-inner > div'));
+
+  // Mobile menu
+  const menu = $('menu'), menuBtn = $('menuBtn');
+  const setMenu = open => {
+    menuOpen = open; menu.classList.toggle('open', open);
+    menuBtn.setAttribute('aria-expanded', open);
+    menuBtn.setAttribute('aria-label', open ? 'Menü schließen' : 'Menü öffnen');
+    syncNav();
+  };
+  menuBtn.addEventListener('click', () => setMenu(!menuOpen));
+  menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+  addEventListener('keydown', e => { if (e.key === 'Escape' && menuOpen) { setMenu(false); menuBtn.focus(); } });
+  matchMedia('(min-width: 1061px)').addEventListener('change', e => { if (e.matches) setMenu(false); });
+
+  // Hero ticker
+  const feed = [
+    ['YouFit Fitnessstudio','Am selben Tag bezahlt','+39,90'],
+    ['Tim B., Privatkunde','Per SMS erreicht','+212,50'],
+    ['Keller KG','Vor Fälligkeit bezahlt','+1.250,00'],
+    ['Weber Fotografie','Nach der zweiten Mahnung','+890,00'],
+    ['Nordwerk Logistik AG','Nach Vollstreckungsbescheid','+18.940,00'],
+    ['Hoffmann Bau GmbH','Nach der ersten Erinnerung','+4.820,00'],
+    ['Lena W., Privatkundin','Rate 3 von 6','+145,00'],
+  ];
+  const ul = $('ticker'); let k = 0;
+  if (!reduce) setInterval(() => {
+    if (document.hidden) return;
+    const [n, s, a] = feed[k++ % feed.length];
+    const li = document.createElement('li'); li.className = 'enter';
+    li.innerHTML = `<div><b>${n}</b><small>${s}</small></div><span class="amt">${a} €</span>`;
+    ul.prepend(li); requestAnimationFrame(() => requestAnimationFrame(() => li.classList.remove('enter')));
+    if (ul.children.length > 3) ul.lastElementChild.remove();
+  }, 3600);
+
+  // Debtor profiles
+  const P = [
+    {k:'Vergessen',t:'Will zahlen, hat die Rechnung aber aus den Augen verloren.',x:'Öffnet E-Mails meist innerhalb weniger Minuten und zahlt in der Regel zum Monatsende. Eine freundliche Erinnerung zum richtigen Zeitpunkt reicht.',f:'Muster GmbH, E-Mail',tm:'Fr., 08:10',m:'Guten Morgen Frau Krüger, eine kurze Erinnerung an die Rechnung RE-0127 über 39,90 €. Sie können direkt hier bezahlen.',b:'Jetzt bezahlen',w:'Versand per E-Mail am Freitagmorgen, weil frühere Rechnungen dann bezahlt wurden.'},
+    {k:'Nicht erreichbar',t:'Liest keine E-Mails, Briefe bleiben ungeöffnet.',x:'Drei E-Mails ohne Öffnung, aber schnelle Antworten auf SMS am Abend. Wir wechseln deshalb den Kanal und bleiben im Ton freundlich.',f:'Muster GmbH, SMS',tm:'Do., 19:40',m:'Hallo Herr Becker, Ihre Rechnung über 212,50 € ist noch offen. Über diesen Link können Sie direkt bezahlen.',b:'Jetzt bezahlen',w:'SMS mit Zahlungslink, weil E-Mails ungelesen bleiben.'},
+    {k:'Kann nicht zahlen',t:'Möchte zahlen, aber nicht alles auf einmal.',x:'Hat früher in Teilbeträgen gezahlt und nie abgebrochen. Ein Ratenangebot bringt hier mehr als jede weitere Mahnung.',f:'Muster GmbH, WhatsApp',tm:'Mo., 12:05',m:'Hallo Frau Wagner, gern teilen wir die 870,00 € in sechs Raten zu je 145,00 € auf. Passt Ihnen das?',b:'Ratenplan annehmen',w:'Ratenangebot per WhatsApp, weil Frau Wagner dort bisher geantwortet hat.'},
+    {k:'Verweigert',t:'Liest alles und zahlt trotzdem nicht.',x:'Keine Einwände, keine Zahlung. Hier hilft das gerichtliche Mahnverfahren und, nach Ihrer Freigabe, die Zwangsvollstreckung.',f:'Recovio Inkasso, Brief',tm:'Di., 09:00',m:'Sehr geehrte Frau Brenner, die Forderung über 18.940,00 € ist trotz Mahnung offen. Geht bis zum 12. Dezember keine Zahlung ein, beantragen wir einen Mahnbescheid.',b:'Forderung begleichen',w:'Förmliches Schreiben per Post, weil weitere Erinnerungen nichts bewirkt haben.'},
+  ];
+  const tabs = [...document.querySelectorAll('.tab')];
+  const show = i => {
+    const p = P[i];
+    tabs.forEach((t, j) => { t.setAttribute('aria-selected', j === i); t.tabIndex = j === i ? 0 : -1; });
+    $('p-kicker').textContent = p.k; $('p-title').textContent = p.t; $('p-text').textContent = p.x;
+    $('p-from').textContent = p.f; $('p-time').textContent = p.tm; $('p-msg').textContent = p.m;
+    $('p-btn').textContent = p.b; $('p-why').textContent = p.w;
+  };
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => show(i));
+    t.addEventListener('keydown', e => {
+      const d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+      if (!d) return; e.preventDefault();
+      const n = (i + d + tabs.length) % tabs.length; show(n); tabs[n].focus();
+    });
+  });
+  show(0);
+
+  // Dunning profiles
+  const F = [
+    [['Tag 0','Rechnung versendet','pill-n','Versendet'],['Tag 10','Freundliche Erinnerung per E-Mail','pill-g','Automatisch'],['Tag 24','Zweite Erinnerung mit Ratenangebot','pill-g','Automatisch'],['Tag 45','Persönlicher Anruf','pill-n','Mitarbeiter'],['Tag 60','Übergabe ins Inkasso','pill-a','Ihre Freigabe']],
+    [['Tag 0','Rechnung versendet','pill-n','Versendet'],['Tag 7','Erinnerung per E-Mail und SMS','pill-g','Automatisch'],['Tag 18','Mahnung mit Fristsetzung','pill-g','Automatisch'],['Tag 30','Übergabe ins Inkasso','pill-g','Automatisch'],['Tag 60','Gerichtliches Mahnverfahren','pill-a','Ihre Freigabe']],
+    [['Tag 0','Rechnung versendet','pill-n','Versendet'],['Tag 3','Erinnerung auf allen Kanälen','pill-g','Automatisch'],['Tag 10','Letzte Mahnung','pill-g','Automatisch'],['Tag 14','Inkassoschreiben','pill-g','Automatisch'],['Tag 35','Gerichtliches Mahnverfahren','pill-a','Ihre Freigabe']],
+  ];
+  const segs = [...document.querySelectorAll('.seg button')], flow = $('flow');
+  const setF = i => {
+    segs.forEach((b, j) => b.setAttribute('aria-pressed', j === i));
+    flow.innerHTML = F[i].map(([d, s, c, l]) => `<li><span>${d}</span><span>${s}</span><span class="pill ${c}">${l}</span></li>`).join('');
+  };
+  segs.forEach((b, i) => b.addEventListener('click', () => setF(i)));
+  setF(1);
+
+  // Booking: same API as recovio.de (GET/POST api/termine)
+  const API = 'api/termine';
+  const MONATE = ['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
+  const WTAGE = ['Sonntag','Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag'];
+  const now = new Date(), base = { y: now.getFullYear(), m: now.getMonth() };
+  const bk = { m: 0, tage: {}, day: null, slot: null, formAt: 0, busy: false };
+  const key = off => { const d = new Date(base.y, base.m + off, 1); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0'); };
+  const daysEl = $('bkDays'), slotsEl = $('bkSlots');
+  const fmtDay = ds => { const [y, mo, d] = ds.split('-').map(Number); const dt = new Date(y, mo - 1, d); return WTAGE[dt.getDay()] + ', ' + d + '. ' + MONATE[mo - 1]; };
+  const pickMsg = t => { $('bkPickMsg').hidden = !t; $('bkPickMsg').textContent = t || ''; };
+
+  const load = off => {
+    const k = key(off);
+    if (bk.tage[k]) return render();
+    daysEl.classList.add('loading'); pickMsg('');
+    fetch(API + '?monat=' + k).then(r => { if (!r.ok) throw 0; return r.json(); }).then(d => {
+      bk.tage[k] = d.tage || {};
+      const any = Object.values(bk.tage[k]).some(a => a.length);
+      if (bk.m === off && !any && off < 2) { bk.m = off + 1; return load(bk.m); }
+      render();
+    }).catch(() => { daysEl.classList.remove('loading'); $('bkMonth').textContent = MONATE[(base.m + off) % 12]; pickMsg('Die freien Termine konnten nicht geladen werden. Bitte versuchen Sie es später noch einmal.'); });
+  };
+
+  const render = () => {
+    const k = key(bk.m), tage = bk.tage[k] || {};
+    const first = new Date(base.y, base.m + bk.m, 1), y = first.getFullYear(), mo = first.getMonth();
+    const n = new Date(y, mo + 1, 0).getDate(), pad = (first.getDay() + 6) % 7;
+    const ds = d => k + '-' + String(d).padStart(2, '0');
+    if (bk.day && !(tage[bk.day] || []).length) bk.day = null;
+    if (!bk.day) for (let d = 1; d <= n; d++) if ((tage[ds(d)] || []).length) { bk.day = ds(d); break; }
+    $('bkMonth').textContent = MONATE[mo] + ' ' + y;
+    $('bkPrev').disabled = bk.m === 0; $('bkNext').disabled = bk.m >= 2;
+    daysEl.classList.remove('loading');
+    daysEl.innerHTML = '<span class="pad"></span>'.repeat(pad) + Array.from({ length: n }, (_, i) => {
+      const d = i + 1, id = ds(d), has = (tage[id] || []).length > 0;
+      return `<button type="button" class="${has ? 'has' : ''}" data-d="${id}" aria-pressed="${id === bk.day}" ${has ? '' : 'disabled'} aria-label="${d}. ${MONATE[mo]}${has ? '' : ', nicht verfügbar'}">${d}</button>`;
+    }).join('');
+    const times = bk.day ? tage[bk.day] : [];
+    $('bkDayLabel').textContent = bk.day ? fmtDay(bk.day) : '';
+    if (bk.slot && !times.includes(bk.slot)) bk.slot = null;
+    slotsEl.innerHTML = times.map(t => `<button type="button" data-t="${t}" aria-pressed="${t === bk.slot}">${t.slice(11, 16)}</button>`).join('');
+    if (!bk.day) pickMsg('In diesem Monat sind keine Termine mehr frei.'); else pickMsg('');
+    $('bkNextStep').disabled = !bk.slot;
+  };
+
+  daysEl.addEventListener('click', e => { const b = e.target.closest('button[data-d]'); if (!b) return; bk.day = b.dataset.d; bk.slot = null; render(); });
+  slotsEl.addEventListener('click', e => { const b = e.target.closest('button[data-t]'); if (!b) return; bk.slot = b.dataset.t; render(); });
+  $('bkPrev').addEventListener('click', () => { if (bk.m > 0) { bk.m--; bk.day = null; bk.slot = null; load(bk.m); } });
+  $('bkNext').addEventListener('click', () => { if (bk.m < 2) { bk.m++; bk.day = null; bk.slot = null; load(bk.m); } });
+
+  const form = $('bkForm'), err = t => { $('bkErr').hidden = !t; $('bkErr').textContent = t || ''; };
+  const showStep = id => ['bkPick', 'bkForm', 'bkDone'].forEach(s => $(s).hidden = s !== id);
+  $('bkNextStep').addEventListener('click', () => {
+    $('bkChosen').textContent = fmtDay(bk.day) + ', ' + bk.slot.slice(11, 16) + ' Uhr';
+    bk.formAt = Date.now(); err(''); showStep('bkForm'); form.elements.vorname.focus();
+  });
+  $('bkBack').addEventListener('click', () => { showStep('bkPick'); render(); });
+  form.addEventListener('submit', e => {
+    e.preventDefault(); if (bk.busy) return;
+    const f = form.elements, v = n => f[n].value.trim();
+    const bad = {
+      vorname: !v('vorname'), nachname: !v('nachname'), firma: !v('firma'),
+      email: !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v('email')), telefon: v('telefon').replace(/\D/g, '').length < 6,
+    };
+    Object.entries(bad).forEach(([n, b]) => f[n].setAttribute('aria-invalid', b));
+    const firstBad = Object.keys(bad).find(n => bad[n]);
+    if (firstBad) { err('Bitte füllen Sie alle Felder aus und prüfen Sie E-Mail-Adresse und Telefonnummer.'); f[firstBad].focus(); return; }
+    bk.busy = true; $('bkSubmit').disabled = true; $('bkSubmit').textContent = 'Wird gebucht …'; err('');
+    fetch(API, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({
+      start: bk.slot, vorname: v('vorname'), nachname: v('nachname'), email: v('email'), telefon: v('telefon'), firma: v('firma'), website: f.website.value, ms: Date.now() - bk.formAt,
+    }) }).then(r => {
+      if (r.status === 429) throw 'Zu viele Anfragen in kurzer Zeit. Bitte versuchen Sie es in einem Moment noch einmal.';
+      if (r.status === 422) throw 'An diese E-Mail-Adresse können wir keine Bestätigung senden. Bitte prüfen Sie die Eingabe.';
+      if (!r.ok) throw 'Der Termin ist nicht mehr frei. Bitte wählen Sie einen anderen Zeitpunkt.';
+      $('bkDoneText').textContent = fmtDay(bk.day) + ', ' + bk.slot.slice(11, 16) + ' Uhr. Die Bestätigung mit Videolink ist an ' + v('email') + ' unterwegs.';
+      bk.tage = {}; showStep('bkDone'); $('bkDone').focus();
+    }).catch(m => err(typeof m === 'string' ? m : 'Der Termin konnte nicht gebucht werden. Bitte versuchen Sie es noch einmal.'))
+      .finally(() => { bk.busy = false; $('bkSubmit').disabled = false; $('bkSubmit').textContent = 'Termin buchen'; });
+  });
+
+  new IntersectionObserver(([e], o) => { if (e.isIntersecting) { load(0); o.disconnect(); } }, { rootMargin: '600px' }).observe($('bk'));
+
+  // Background videos: contact clip loads near view; respect reduced motion
+  const cv = document.querySelector('.contact video');
+  new IntersectionObserver(([e], o) => {
+    if (e.isIntersecting) { cv.preload = 'auto'; if (!reduce) cv.play().catch(() => {}); o.disconnect(); }
+  }, { rootMargin: '300px' }).observe(cv);
+  if (reduce) document.querySelectorAll('video').forEach(v => { v.removeAttribute('autoplay'); v.pause(); });
+})();
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"Organization","@id":"https://recovio.de/#org","name":"Recovio","legalName":"Recovio GmbH","url":"https://recovio.de/","logo":"https://recovio.de/icon-512.png","email":"info@recovio.de",
+ "address":{"@type":"PostalAddress","streetAddress":"Adalbertstraße 56","postalCode":"80799","addressLocality":"München","addressCountry":"DE"},
+ "identifier":[{"@type":"PropertyValue","propertyID":"Handelsregister","value":"Amtsgericht München, HRB 316125"},{"@type":"PropertyValue","propertyID":"Rechtsdienstleistungsregister","value":"2026 0004 7436"}],
+ "hasCredential":{"@type":"EducationalOccupationalCredential","credentialCategory":"Registrierung als Inkassodienstleister nach § 10 Abs. 1 Nr. 1 RDG","recognizedBy":{"@type":"GovernmentOrganization","name":"Bundesamt für Justiz","url":"https://www.bundesjustizamt.de/"}},
+ "founder":{"@type":"Person","name":"Victor Neumann","jobTitle":"Geschäftsführer"},"areaServed":"DE"},
+{"@type":"WebSite","@id":"https://recovio.de/#web","url":"https://recovio.de/","name":"Recovio","inLanguage":"de-DE","publisher":{"@id":"https://recovio.de/#org"}},
+{"@type":"Service","name":"Forderungsmanagement","serviceType":"Forderungsmanagement","provider":{"@id":"https://recovio.de/#org"},"areaServed":"DE","description":"Überwachung offener Posten, Hinweis vor Fälligkeit und automatische Zuordnung von Zahlungseingängen."},
+{"@type":"Service","name":"Kaufmännisches Mahnwesen","serviceType":"Mahnwesen","url":"https://recovio.de/mahnwesen","provider":{"@id":"https://recovio.de/#org"},"areaServed":"DE","description":"Zahlungserinnerungen und Mahnungen im Namen des Auftraggebers per E-Mail, SMS, Messenger und Brief."},
+{"@type":"Service","name":"Inkasso","serviceType":"Inkasso","url":"https://recovio.de/inkasso","provider":{"@id":"https://recovio.de/#org"},"areaServed":"DE","description":"Außergerichtliches und gerichtliches Inkasso bis zum Vollstreckungsbescheid, ohne Vorauszahlung für den Auftraggeber.","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR","description":"Keine Vorauszahlung. Die Inkassovergütung wird als Verzugsschaden beim Schuldner geltend gemacht."}},
+{"@type":"FAQPage","mainEntity":[
+ {"@type":"Question","name":"Was kostet Inkasso bei Recovio?","acceptedAnswer":{"@type":"Answer","text":"Sie leisten keine Vorauszahlung. Unsere Inkassovergütung machen wir zusammen mit Ihrer Forderung als Verzugsschaden beim Schuldner geltend. Die Abrechnung erfolgt je Akte und ist nachvollziehbar aufgeschlüsselt."}},
+ {"@type":"Question","name":"Was ist der Unterschied zwischen Mahnwesen und Inkasso?","acceptedAnswer":{"@type":"Answer","text":"Im kaufmännischen Mahnwesen erinnern und mahnen wir in Ihrem Namen, mit Ihrem Logo und Absender. Reicht das nicht, übernimmt Recovio als registrierter Inkassodienstleister den Fall im eigenen Namen, außergerichtlich und bei Bedarf im gerichtlichen Mahnverfahren."}},
+ {"@type":"Question","name":"Ist Recovio ein registrierter Inkassodienstleister?","acceptedAnswer":{"@type":"Answer","text":"Ja. Recovio ist nach § 10 Abs. 1 Nr. 1 RDG registriert, Aktenzeichen 2026 0004 7436. Zuständige Aufsichtsbehörde ist das Bundesamt für Justiz. Die Registrierung können Sie im Rechtsdienstleistungsregister nachprüfen."}},
+ {"@type":"Question","name":"Entscheidet die KI, ob ein Fall vor Gericht geht?","acceptedAnswer":{"@type":"Answer","text":"Nein. Die KI wählt Kanal, Zeitpunkt und Ton für Erinnerungen und Mahnungen. Weitreichende Schritte wie das gerichtliche Mahnverfahren gibt immer ein Mensch frei, und den Schritt vor Gericht bestätigen Sie selbst."}},
+ {"@type":"Question","name":"Welche Systeme können angebunden werden?","acceptedAnswer":{"@type":"Answer","text":"Unter anderem DATEV, Lexware Office, sevdesk, SAP, Microsoft Dynamics 365, Odoo, Xentral, weclapp, Shopify, Shopware, WooCommerce, JTL, Stripe, PayPal und GoCardless. Alternativ übergeben Sie Forderungen per CSV, über die REST-API oder manuell."}},
+ {"@type":"Question","name":"Wie schnell kann ich starten?","acceptedAnswer":{"@type":"Answer","text":"Es gibt kein Einführungsprojekt. Wir legen Ton, Kanäle, Fristen und Freigaben in einem kurzen Gespräch fest. Danach übergeben Sie Ihre ersten Forderungen."}}
+]}
+]}
+</script>
+</body>
+</html>

@@ -2,6 +2,11 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "redirects": [
     {
+      "source": "/prototypes/recovio",
+      "destination": "/prototypes/recovio/",
+      "permanent": false
+    },
+    {
       "source": "/zellerfeld/",
       "destination": "/zellerfeld",
       "permanent": false
@@ -91,6 +96,10 @@
     {
       "source": "/zellerfeld/:path*",
       "destination": "https://zellerfeld-six.vercel.app/zellerfeld/:path*"
+    },
+    {
+      "source": "/prototypes/recovio/api/termine",
+      "destination": "https://recovio.de/api/termine"
     }
   ],
   "headers": [
@@ -143,6 +152,15 @@
         {
           "key": "Cache-Control",
           "value": "public, max-age=604800, stale-while-revalidate=86400"
+        }
+      ]
+    },
+    {
+      "source": "/prototypes/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
         }
       ]
     }

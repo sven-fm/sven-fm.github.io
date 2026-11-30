@@ -14,6 +14,7 @@
 - KI wertet das Zahlungsverhalten jedes Schuldners aus (Öffnungsverhalten, Zahlungszeitpunkte, Reaktion je Kanal) und wählt Kanal, Zeitpunkt und Ton.
 - Mahnprofile: Behutsam, Ausgewogen, Konsequent. Ton, Kanäle, Fristen, Ratenregeln und Freigaben legt der Auftraggeber fest.
 - Weitreichende Schritte gibt immer ein Mensch frei.
+- Start: Einrichtung in einem Call von 30 Minuten. Die ersten Erinnerungen gehen noch am selben Tag raus, sobald der Auftraggeber die ersten Fälle übergibt.
 - Anbindung: DATEV, Lexware Office, sevdesk, SAP, Microsoft Dynamics 365, Odoo, Xentral, weclapp, JTL, Shopware, Shopify, WooCommerce, Stripe, PayPal, GoCardless, Salesforce, HubSpot; außerdem CSV/Excel, REST-API mit Webhooks und manuelle Erfassung im Dashboard.
 - Recovio ordnet eingehende Zahlungen der richtigen Rechnung zu und überweist sie an den Auftraggeber. Den Stand jedes Falls sieht der Auftraggeber live im Dashboard.
 

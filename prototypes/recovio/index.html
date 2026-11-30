@@ -782,7 +782,7 @@ footer{background:var(--bg);padding:72px 0 40px;font-size:14px;color:var(--muted
 
       <div class="bk-step bk-done" id="bkDone" hidden tabindex="-1">
         <svg width="40" height="40" viewBox="0 0 40 40" fill="none" aria-hidden="true"><circle cx="20" cy="20" r="19" stroke="currentColor" stroke-width="1.5"/><path d="m12 20.5 5.5 5.5L28 15" stroke="currentColor" stroke-width="2"/></svg>
-        <b>Termin gebucht</b>
+        <b id="bkDoneHead">Termin gebucht</b>
         <p id="bkDoneText"></p>
       </div>
     </div>
@@ -906,6 +906,12 @@ footer{background:var(--bg);padding:72px 0 40px;font-size:14px;color:var(--muted
 
   // Booking: same API as recovio.de (GET/POST api/termine)
   const API = 'api/termine';
+  // Outside recovio.de the API refuses bookings, so the prototype runs in demo mode: live slots, no booking
+  const DEMO = !/(^|\.)recovio\.de$/.test(location.hostname);
+  if (DEMO) {
+    $('bkSubmit').textContent = 'Buchung testen';
+    $('bkForm').querySelector('.person-note').textContent = 'Vorschau: Diese Seite bucht keinen echten Termin.';
+  }
   const MONATE = ['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
   const WTAGE = ['Sonntag','Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag'];
   const now = new Date(), base = { y: now.getFullYear(), m: now.getMonth() };
@@ -971,6 +977,11 @@ footer{background:var(--bg);padding:72px 0 40px;font-size:14px;color:var(--muted
     Object.entries(bad).forEach(([n, b]) => f[n].setAttribute('aria-invalid', b));
     const firstBad = Object.keys(bad).find(n => bad[n]);
     if (firstBad) { err('Bitte füllen Sie alle Felder aus und prüfen Sie E-Mail-Adresse und Telefonnummer.'); f[firstBad].focus(); return; }
+    if (DEMO) {
+      $('bkDoneHead').textContent = 'Das war die Vorschau';
+      $('bkDoneText').textContent = 'Diese Seite bucht keine echten Termine. Auf recovio.de wäre jetzt ' + fmtDay(bk.day) + ', ' + bk.slot.slice(11, 16) + ' Uhr für Sie reserviert, und die Bestätigung mit Videolink ginge an ' + v('email') + '.';
+      err(''); showStep('bkDone'); $('bkDone').focus(); return;
+    }
     bk.busy = true; $('bkSubmit').disabled = true; $('bkSubmit').textContent = 'Wir buchen Ihren Termin …'; err('');
     fetch(API, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({
       start: bk.slot, vorname: v('vorname'), nachname: v('nachname'), email: v('email'), telefon: v('telefon'), firma: v('firma'), website: f.website.value, ms: Date.now() - bk.formAt,

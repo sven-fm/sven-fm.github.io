@@ -7,6 +7,11 @@
       "permanent": false
     },
     {
+      "source": "/prototypes/gur",
+      "destination": "/prototypes/gur/",
+      "permanent": false
+    },
+    {
       "source": "/zellerfeld/",
       "destination": "/zellerfeld",
       "permanent": false

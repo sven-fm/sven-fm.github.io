@@ -68,6 +68,7 @@ svg .lab{font-weight:700;fill:var(--color-text)}
 .tip{position:absolute;z-index:3;display:none;pointer-events:none;background:var(--color-surface);color:var(--color-text);border-radius:var(--radius-xl);box-shadow:var(--shadow-e3);padding:8px 12px;font-size:13px;line-height:1.45;white-space:nowrap}
 .fig>svg:focus-visible{outline:none;box-shadow:0 0 0 2px var(--color-text);border-radius:8px}
 .fig .hit{cursor:crosshair}
+@media(max-width:600px){.cmpt{font-size:12.5px}.cmpt td,.cmpt th{padding:8px 4px}.cmpt td:first-child{white-space:normal;max-width:6.5em}.cmpt th.n{white-space:normal}}
 .legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:var(--space-3);font-size:13px;color:var(--color-muted)}
 .legend i{display:inline-block;width:14px;height:3px;border-radius:2px;margin-right:6px;vertical-align:middle}
 table{width:100%;border-collapse:collapse;font-size:14px}
@@ -192,7 +193,6 @@ $('#answer').textContent=`${F.length} runners finished the 53 km, ${R.filter(r=>
 $('#fieldLede').textContent=`Median finish ${fmt(med(F.map(r=>r.fin)))}. Nearly every runner slowed in the second half: the median estimated split is ${pct(medSplit)}, so a runner's split reads best against that figure.`;
 
 /* charts */
-const NS=s=>s;
 function drawLater(svg,fn){const go=()=>{const W=svg.clientWidth,H=svg.clientHeight;if(W)svg.innerHTML=fn(W,H,W<520)};const ro=new ResizeObserver(go);ro.observe(svg);go();svg._ro=ro}
 function hist(svg,vals,mark,{bin,lo,hi,fmtX,label,tip}){
   drawLater(svg,(W,H,sm)=>{const L=8,Rt=8,T=18,B=24,n=Math.ceil((hi-lo)/bin),c=new Array(n).fill(0);
@@ -276,19 +276,20 @@ function report(r){
   if(r.st==='DNS'){$('#report').innerHTML=h+`<div class="card"><p style="margin:0">${esc(r.name)} was entered but did not start, so there are no times to analyze.</p></div></section>`;return}
   if(r.st==='DNF'){
     const n=r.gr?r.gr.filter(Boolean).length:0;
-    h+=`<div class="pills"><span class="pill bad">Did not finish</span></div><div class="card"><p style="margin:0 0 12px">${n?`${esc(r.name)} reached ${G[n-1]} km in ${fmt(r.cum[n-1])} before stopping.`:`${esc(r.name)} started but recorded no split.`}</p>${n?gateTable(r):''}</div>${n>1?`<div class="card"><h3>Position at each timing gate</h3><div class="fig"><svg id="trace"></svg></div></div>`:''}</section>`;
-    $('#report').innerHTML=h;if(n>1)trace($('#trace'),r);return}
-  const pctl=Math.round((1-(r.pl-1)/F.length)*100),gain=r.gr[0]-r.pl;
+    h+=`<div class="pills"><span class="pill bad">Did not finish</span></div><div class="card"><p style="margin:0 0 12px">${n?`${esc(r.name)} reached ${G[n-1]} km in ${fmt(r.cum[n-1])} before stopping.`:`${esc(r.name)} started but recorded no split.`}</p>${n?gateTable(r):''}</div>${n>1?`<div class="card"><h3>Position at each timing gate</h3><div class="fig"><svg id="trace"></svg></div></div>`:''}${cmpCard(r)}</section>`;
+    $('#report').innerHTML=h;if(n>1)trace($('#trace'),r);setupCompare(r);return}
+  const gain=r.gr[0]-r.pl;
   const sp=r.split,rel=sp-medSplit;
   const splitPill=sp<0?`<span class="pill good">Negative split ${pct(sp)}</span>`:`<span class="pill ${rel<=0?'good':'bad'}">Positive split ${pct(sp)}</span>`;
   const gainPill=gain>0?`<span class="pill good">Gained ${gain} place${gain>1?'s':''} after 22.5 km</span>`:gain<0?`<span class="pill bad">Lost ${-gain} place${gain<-1?'s':''} after 22.5 km</span>`:`<span class="pill">Held position from 22.5 km</span>`;
-  h+=`<div class="pills">${gainPill}${splitPill}<span class="pill">Faster than ${100-Math.round((r.pl-1)/F.length*100)>=0?Math.round((F.length-r.pl)/F.length*100):0}% of finishers</span>${champ}</div>`;
+  h+=`<div class="pills">${gainPill}${splitPill}<span class="pill">Faster than ${Math.round((F.length-r.pl)/F.length*100)}% of finishers</span>${champ}</div>`;
   h+=`<div class="tiles">
     <div class="tile"><p class="eyebrow">Finish time</p><p class="v">${fmt(r.fin)}</p><p class="s">${pace(r.fin/53)} /km average</p></div>
-    <div class="tile"><p class="eyebrow">Overall</p><p class="v">${r.pl}<span class="u">of ${F.length}</span></p><p class="s">Top ${Math.max(1,101-pctl)}%</p></div>
+    <div class="tile"><p class="eyebrow">Overall</p><p class="v">${r.pl}<span class="u">of ${F.length}</span></p><p class="s">Top ${Math.max(1,Math.ceil(r.pl/F.length*100))}%</p></div>
     <div class="tile"><p class="eyebrow">Among ${r.sexName}</p><p class="v">${r.gPl}<span class="u">of ${fs.length}</span></p><p class="s">Top ${Math.max(1,Math.ceil(r.gPl/fs.length*100))}%</p></div>
     <div class="tile"><p class="eyebrow">Category ${esc(r.cat)}</p><p class="v">${r.catPl}<span class="u">of ${fc.length}</span></p><p class="s">Top ${Math.max(1,Math.ceil(r.catPl/fc.length*100))}%</p></div>
   </div>`;
+  h+=cmpCard(r);
   /* gaps */
   const prev=F[r.pl-2],next=F[r.pl],catW=fc[0],sexW=fs[0],pod=fc[2];
   const gapRow=(lab,o,sign)=>o&&o!==r?`<tr><td>${lab}</td><td><a href="#bib${o.bib}">${esc(o.name)}</a></td><td class="n">${sign}${fmtGap(Math.abs(r.fin-o.fin))}</td></tr>`:'';
@@ -311,7 +312,7 @@ function report(r){
   if(r.club){const mates=F.filter(o=>o.club&&norm(o.club)===norm(r.club));if(mates.length>1)h+=`<div class="card"><h3>${esc(r.club)}</h3><div class="scroll"><table><tbody class="click">${mates.map(o=>`<tr data-bib="${o.bib}" tabindex="0" class="${o===r?'me':''}"><td class="n">${o.pl}</td><td>${esc(o.name)}</td><td>${esc(o.cat)}</td><td class="n">${fmt(o.fin)}</td></tr>`).join('')}</tbody></table></div></div>`}
   h+=`</section>`;
   $('#report').innerHTML=h;
-  trace($('#trace'),r);
+  trace($('#trace'),r);setupCompare(r);
   const med3=a=>[0,1,2].map(i=>med(a.map(o=>o.sp[i]))),top=F.slice(0,Math.ceil(F.length*.1));
   paceSteps($('#pace'),[{v:med3(top),c:'var(--color-faint)',w:2,dash:'4 4'},{v:med3(F),c:'var(--color-muted)',w:2},{v:med3(fc),c:'var(--accent-2)',w:2},{v:r.sp,c:'var(--accent)',w:4}]);
   hist($('#splitHist'),F.map(r=>r.split),r.split,{bin:5,lo:-10,hi:70,fmtX:v=>(v>0?'+':'')+v+'%',label:'You '+pct(r.split)});
@@ -335,6 +336,85 @@ function battles(r){
     const list=a=>a.slice(0,6).map(o=>`<a href="#bib${o.bib}">${esc(o.name)}</a>`).join(', ')+(a.length>6?` and ${a.length-6} more`:'');
     out+=`<div style="padding:10px 0;border-top:${g>1?'1px solid var(--color-hair)':'0'}"><p style="margin:0;font-weight:700">${seg[g]}: <span class="up">passed ${passed.length}</span>, <span class="down">passed by ${by.length}</span>${drop?`, <span class="mut">${drop} ahead stopped</span>`:''}</p>${passed.length?`<p style="margin:4px 0 0;font-size:13px" class="mut">Passed: ${list(passed.sort((a,b)=>a.cum[g]-b.cum[g]))}</p>`:''}${by.length?`<p style="margin:4px 0 0;font-size:13px" class="mut">Passed by: ${list(by.sort((a,b)=>a.cum[g]-b.cum[g]))}</p>`:''}</div>`}
   return out+`<ul class="notes"><li>A pass is counted when a runner was ahead on cumulative time at one gate and behind at the next.</li></ul>`;
+}
+
+/* compare mode */
+let cmp=null;
+const short=(o,other)=>{const l=o.name.split(', ')[0];return other&&other.name.split(', ')[0]===l?o.name:l};
+function presets(r){const fc=F.filter(o=>o.cat===r.cat),L=[['Race winner',F[0]],['First man',F.find(o=>o.sex==='M')],['First woman',F.find(o=>o.sex==='W')],['First in '+r.cat,fc[0]],['Median finisher',F[Math.floor(F.length/2)]],['Median '+r.cat,fc[Math.floor(fc.length/2)]]];
+  if(r.pl)L.push(['One place ahead',F[r.pl-2]],['One place behind',F[r.pl]]);return L.filter(([,o])=>o&&o!==r)}
+function cmpCard(r){return `<div class="card" id="cmpCard"><h3>Compare head to head</h3><p class="mut" style="margin:0 0 4px;font-size:13px">Set ${esc(r.first)} against a reference runner or anyone in the field.</p>
+  <div class="quick" id="cmpQuick">${presets(r).map(([l,o])=>`<button class="btn" type="button" data-cmp="${o.bib}">${esc(l)}</button>`).join('')}</div>
+  <div class="search" style="margin-top:12px"><label for="cq">Or any name or bib</label><input id="cq" class="field" type="search" autocomplete="off" placeholder="e.g. Kowalski or 1468"><div class="sugg" id="csugg" role="listbox"></div></div>
+  <div id="cmpOut"></div></div>`}
+function setupCompare(r){
+  const cq=$('#cq'),cs=$('#csugg');if(!cq)return;let hits=[],hi=0;
+  const mark=()=>$('#cmpQuick').querySelectorAll('button').forEach(b=>b.classList.toggle('primary',!!cmp&&+b.dataset.cmp===cmp.bib));
+  const set=o=>{cmp=o&&o!==r?o:null;cs.classList.remove('on');cq.value=cmp?cmp.name:'';mark();renderCompare(r,cmp);history.replaceState(null,'','#bib'+r.bib+(cmp?'-vs-'+cmp.bib:''))};
+  $('#cmpQuick').addEventListener('click',e=>{const b=e.target.closest('button[data-cmp]');if(!b)return;const o=byBib.get(+b.dataset.cmp);set(cmp===o?null:o)});
+  const draw=()=>{hits=find(cq.value).filter(o=>o!==r&&o.st!=='DNS');hi=0;cs.innerHTML=hits.map((o,i)=>`<button type="button" role="option" data-c="${o.bib}" class="${i?'':'hi'}"><span>${esc(o.name)}</span><span class="m">#${o.bib} · ${esc(o.cat)} · ${o.fin?fmt(o.fin):esc(o.st)}</span></button>`).join('')||(cq.value.trim()?'<p class="mut" style="margin:8px 12px">No runner by that name or bib.</p>':'');cs.classList.toggle('on',!!cq.value.trim())};
+  cq.addEventListener('input',draw);
+  cq.addEventListener('keydown',e=>{if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();hi=(hi+(e.key==='ArrowDown'?1:-1)+hits.length)%Math.max(1,hits.length);[...cs.querySelectorAll('button')].forEach((b,i)=>b.classList.toggle('hi',i===hi))}else if(e.key==='Enter'&&hits[hi])set(hits[hi]);else if(e.key==='Escape')cs.classList.remove('on')});
+  cs.addEventListener('click',e=>{const b=e.target.closest('button[data-c]');if(b){e.stopPropagation();set(byBib.get(+b.dataset.c))}});
+  document.addEventListener('click',e=>{if(!e.target.closest('#cmpCard .search'))cs.classList.remove('on')});
+  if(cmp===r||cmp?.st==='DNS')cmp=null;
+  if(cmp)cq.value=cmp.name;mark();renderCompare(r,cmp);
+}
+const sgn=(d,f=fmtGap)=>d===0?'<span class="mut">0:00</span>':`<span class="${d<0?'up':'down'}">${d<0?'−':'+'}${f(Math.abs(d))}</span>`;
+const sgnN=d=>d===0?'<span class="mut">0</span>':`<span class="${d<0?'up':'down'}">${d<0?'−':'+'}${Math.abs(d)}</span>`;
+function renderCompare(a,b){
+  const out=$('#cmpOut');if(!out)return;if(!b){out.innerHTML='';return}
+  const A=esc(short(a,b)),B=esc(short(b,a)),gi=[0,1,2].filter(g=>a.cum[g]!=null&&b.cum[g]!=null),segs=['0 to 22.5 km','22.5 to 43.1 km','43.1 to 53 km'];
+  /* summary */
+  let sum='';
+  if(a.fin&&b.fin){const d=a.fin-b.fin;sum=d===0?`${A} and ${B} finished in the same time, ${fmt(a.fin)}.`:`${A} finished ${fmtGap(d)} ${d<0?'ahead of':'behind'} ${B}, ${ord(a.pl)} against ${ord(b.pl)} overall.`}
+  else if(gi.length){const g=gi[gi.length-1],d=a.cum[g]-b.cum[g];sum=`At ${G[g]} km, the last gate both reached, ${A} was ${fmtGap(d)} ${d<0?'ahead of':'behind'} ${B}.`}
+  else sum=`${A} and ${B} share no timing gate, so there is nothing to compare.`;
+  const sd=[0,1,2].filter(i=>a.t[i]!=null&&b.t[i]!=null).map(i=>[i,a.t[i]-b.t[i]]);
+  if(sd.length>1){const best=sd.reduce((m,x)=>x[1]<m[1]?x:m),worst=sd.reduce((m,x)=>x[1]>m[1]?x:m);
+    if(best[1]<0)sum+=` ${A} gained most on ${segs[best[0]]}, ${fmtGap(best[1])} faster.`;
+    if(worst[1]>0)sum+=` ${B} was strongest relative to ${A} on ${segs[worst[0]]}, ${fmtGap(worst[1])} faster.`}
+  /* table */
+  const row=(l,va,vb,d)=>`<tr><td>${l}</td><td class="n">${va}</td><td class="n">${vb}</td><td class="n">${d??''}</td></tr>`,grp=l=>`<tr><th colspan="4" style="padding-top:16px">${l}</th></tr>`;
+  let tb=grp('Result');
+  tb+=row('Finish time',a.fin?fmt(a.fin):esc(a.st),b.fin?fmt(b.fin):esc(b.st),a.fin&&b.fin?sgn(a.fin-b.fin):'');
+  if(a.fin&&b.fin)tb+=row('Average pace',pace(a.fin/53)+' /km',pace(b.fin/53)+' /km',sgn(Math.round(a.fin/53)-Math.round(b.fin/53),pace));
+  tb+=row('Overall place',a.pl??'',b.pl??'',a.pl&&b.pl?sgnN(a.pl-b.pl):'');
+  tb+=row('Gender place',a.gPl?`${a.gPl} <span class="mut">${a.sexName}</span>`:'',b.gPl?`${b.gPl} <span class="mut">${b.sexName}</span>`:'',a.gPl&&b.gPl&&a.sex===b.sex?sgnN(a.gPl-b.gPl):'');
+  tb+=row('Category place',a.catPl?`${a.catPl} <span class="mut">${esc(a.cat)}</span>`:'',b.catPl?`${b.catPl} <span class="mut">${esc(b.cat)}</span>`:'',a.catPl&&b.catPl&&a.cat===b.cat?sgnN(a.catPl-b.catPl):'');
+  tb+=grp('Segments');
+  segs.forEach((l,i)=>{if(a.t[i]==null&&b.t[i]==null)return;tb+=row(l,a.t[i]!=null?`${fmt(a.t[i])}<br><span class="mut">${pace(a.t[i]/D[i])} /km · ${ord(a.sr[i])}</span>`:'',b.t[i]!=null?`${fmt(b.t[i])}<br><span class="mut">${pace(b.t[i]/D[i])} /km · ${ord(b.sr[i])}</span>`:'',a.t[i]!=null&&b.t[i]!=null?sgn(a.t[i]-b.t[i]):'')});
+  tb+=grp('At each timing gate');
+  [0,1,2].forEach(g=>{if(a.cum[g]==null&&b.cum[g]==null)return;tb+=row(`${G[g]} km`,a.cum[g]!=null?`${fmt(a.cum[g])}<br><span class="mut">${ord(a.gr[g])} overall</span>`:'',b.cum[g]!=null?`${fmt(b.cum[g])}<br><span class="mut">${ord(b.gr[g])} overall</span>`:'',a.cum[g]!=null&&b.cum[g]!=null?sgn(a.cum[g]-b.cum[g])+`<br>${sgnN(a.gr[g]-b.gr[g])} pl.`:'')});
+  if(a.fin&&b.fin){tb+=grp('Estimated halves');
+    tb+=row('First 26.5 km',fmt(a.h1),fmt(b.h1),sgn(Math.round(a.h1-b.h1)));tb+=row('Second 26.5 km',fmt(a.h2),fmt(b.h2),sgn(Math.round(a.h2-b.h2)));
+    tb+=row('Split',pct(a.split),pct(b.split),`<span class="${a.split<b.split?'up':'down'}">${(a.split-b.split>0?'+':'−')+Math.abs(a.split-b.split).toFixed(1)} pts</span>`)}
+  out.innerHTML=`<div class="rise" style="margin-top:var(--space-5)"><p style="margin:0 0 var(--space-4);font-size:16.5px">${sum}</p>
+    <div class="grid2" style="margin-top:0"><div><h3>Time gap at each gate</h3><p class="mut" style="margin:0;font-size:13px">Above the line, ${A} is ahead.</p><div class="fig sm"><svg id="gapFig"></svg></div></div>
+    <div><h3>Overall position at each gate</h3><div class="fig sm"><svg id="duoFig"></svg></div><div class="legend"><span><i style="background:var(--accent)"></i>${A}</span><span><i style="background:var(--accent-2)"></i>${B}</span></div></div></div>
+    <div class="scroll" style="margin-top:var(--space-4)"><table class="cmpt"><thead><tr><th></th><th class="n">${A}</th><th class="n"><a href="#bib${b.bib}">${B}</a></th><th class="n">Diff.</th></tr></thead><tbody>${tb}</tbody></table></div>
+    <ul class="notes"><li>Difference is ${A} minus ${B}: green means ${A} was faster or placed higher.</li></ul></div>`;
+  if(gi.length)gapChart($('#gapFig'),a,b,gi,A,B);if(gi.length)duoTrace($('#duoFig'),a,b);
+}
+function gapChart(svg,a,b,gi,A,B){
+  drawLater(svg,(W,H,sm)=>{const L=sm?44:52,Rt=16,T=18,Bm=24,pts=[[0,0],...gi.map(g=>[G[g],b.cum[g]-a.cum[g]])];
+    const m=Math.max(60,...pts.map(p=>Math.abs(p[1])))*1.25,x=km=>L+km/53*(W-L-Rt),y=v=>T+(m-v)/(2*m)*(H-T-Bm);
+    let s=`<line x1="${L}" x2="${W-Rt}" y1="${y(0).toFixed(1)}" y2="${y(0).toFixed(1)}" stroke="var(--color-faint)"/>`;
+    s+=`<text x="${L-6}" y="${(y(m*.8)+4).toFixed(1)}" text-anchor="end">${A.length>8?A.slice(0,7)+'.':A}</text><text x="${L-6}" y="${(y(-m*.8)+4).toFixed(1)}" text-anchor="end">${B.length>8?B.slice(0,7)+'.':B}</text>`;
+    [0,...G].forEach(k=>{s+=`<text x="${x(k).toFixed(1)}" y="${H-6}" text-anchor="middle">${k} km</text>`});
+    s+=`<polyline points="${pts.map(p=>x(p[0]).toFixed(1)+','+y(p[1]).toFixed(1)).join(' ')}" fill="none" stroke="var(--accent)" stroke-width="3" stroke-linejoin="round"/>`;
+    pts.slice(1).forEach(p=>{const up=p[1]>=0;s+=`<circle cx="${x(p[0]).toFixed(1)}" cy="${y(p[1]).toFixed(1)}" r="4.5" fill="var(--color-surface)" stroke="var(--accent)" stroke-width="2.5"/><text class="lab" x="${Math.min(W-Rt,x(p[0])).toFixed(1)}" y="${(y(p[1])+(up?-10:18)).toFixed(1)}" text-anchor="${p[0]===53?'end':'middle'}">${p[1]===0?'0:00':(up?'+':'−')+fmtGap(p[1])}</text>`});
+    return s});
+}
+function duoTrace(svg,a,b){
+  drawLater(svg,(W,H,sm)=>{const L=sm?36:44,Rt=sm?40:48,T=18,Bm=24,ps=[...a.gr,...b.gr].filter(Boolean);let lo=Math.min(...ps),hi=Math.max(...ps);const pad=Math.max(2,(hi-lo)*.15);lo=Math.max(1,lo-pad);hi+=pad;
+    const x=i=>L+12+i/2*(W-L-Rt-24),y=p=>T+(p-lo)/(hi-lo||1)*(H-T-Bm);
+    let s='';G.forEach((k,i)=>{s+=`<line x1="${x(i).toFixed(1)}" x2="${x(i).toFixed(1)}" y1="${T}" y2="${H-Bm}" stroke="var(--color-hair)" stroke-dasharray="3 4"/><text x="${x(i).toFixed(1)}" y="${H-6}" text-anchor="middle">${k} km</text>`});
+    for(let i=0;i<=4;i++){const p=Math.round(lo+(hi-lo)*i/4);s+=`<text x="${L-8}" y="${(y(p)+4).toFixed(1)}" text-anchor="end">${p}</text>`}
+    [[b,'var(--accent-2)',3,1],[a,'var(--accent)',3.5,-1]].forEach(([o,c,w,dir])=>{const pts=o.gr.map((p,i)=>p&&[x(i),y(p),p]).filter(Boolean);
+      s+=`<polyline points="${pts.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ')}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linejoin="round"/>`;
+      const other=o===a?b:a;pts.forEach((p,i)=>{const op=other.gr[i],below=op?(o.gr[i]>op):dir>0;s+=`<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="4.5" fill="var(--color-surface)" stroke="${c}" stroke-width="2.5"/><text class="lab" x="${p[0].toFixed(1)}" y="${(p[1]+(below?18:-10)).toFixed(1)}" text-anchor="middle">${p[2]}</text>`})});
+    return s});
 }
 
 /* field tables */
@@ -368,7 +448,7 @@ $('#prev').addEventListener('click',()=>{page--;renderTable()});$('#next').addEv
 
 /* selection, search, hash */
 let cur=null;
-function select(r,scroll){cur=r;report(r);renderTable();if(r&&location.hash!=='#bib'+r.bib)history.replaceState(null,'','#bib'+r.bib);if(scroll)$('#report').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})}
+function select(r,scroll,keep){cur=r;if(!keep)cmp=null;report(r);renderTable();const hh=r?'#bib'+r.bib+(cmp?'-vs-'+cmp.bib:''):'';if(r&&location.hash!==hh)history.replaceState(null,'',hh);if(scroll)$('#report').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})}
 document.addEventListener('click',e=>{const tr=e.target.closest('tr[data-bib]');if(tr){select(byBib.get(+tr.dataset.bib),true);return}const a=e.target.closest('a[href^="#bib"]');if(a){e.preventDefault();select(byBib.get(+a.getAttribute('href').slice(4)),true)}});
 document.addEventListener('keydown',e=>{if(e.key==='Enter'){const tr=e.target.closest&&e.target.closest('tr[data-bib]');if(tr)select(byBib.get(+tr.dataset.bib),true)}});
 const q=$('#q'),sg=$('#sugg');let hits=[],hi=0;
@@ -381,7 +461,7 @@ sg.addEventListener('click',e=>{const b=e.target.closest('button[data-bib]');if(
 document.addEventListener('click',e=>{if(!e.target.closest('.search'))sg.classList.remove('on')});
 $('#quick').innerHTML=[['Race winner',winner],['First woman',winnerW],['Median finisher',F[Math.floor(F.length/2)]],['Biggest climber',F.slice().sort((a,b)=>(b.gr[0]-b.pl)-(a.gr[0]-a.pl))[0]]].map(([l,r])=>`<button class="btn" type="button" data-bib="${r.bib}">${l}</button>`).join('');
 $('#quick').addEventListener('click',e=>{const b=e.target.closest('button[data-bib]');if(b){const r=byBib.get(+b.dataset.bib);q.value=r.name;select(r,true)}});
-function fromHash(){const m=location.hash.match(/^#bib(\d+)$/);const r=m&&byBib.get(+m[1]);if(r){q.value=r.name;select(r,false);return true}return false}
+function fromHash(){const m=location.hash.match(/^#bib(\d+)(?:-vs-(\d+))?$/);const r=m&&byBib.get(+m[1]);if(r){if(cur===r&&(cmp?.bib??null)===(m[2]?+m[2]:null))return true;cmp=m[2]?byBib.get(+m[2])||null:null;q.value=r.name;select(r,false,true);return true}return false}
 window.addEventListener('hashchange',fromHash);
 if(!document.documentElement.dataset.theme&&matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.dataset.theme='dark';
 if(!fromHash())select(winner,false);

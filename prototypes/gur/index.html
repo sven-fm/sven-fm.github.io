@@ -65,6 +65,9 @@ select.field{min-height:44px;font-size:15px;width:auto}
 .fig{position:relative;height:300px}.fig.sm{height:200px}.fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 svg text{font:500 11px var(--font);fill:var(--color-muted)}
 svg .lab{font-weight:700;fill:var(--color-text)}
+.tip{position:absolute;z-index:3;display:none;pointer-events:none;background:var(--color-surface);color:var(--color-text);border-radius:var(--radius-xl);box-shadow:var(--shadow-e3);padding:8px 12px;font-size:13px;line-height:1.45;white-space:nowrap}
+.fig>svg:focus-visible{outline:none;box-shadow:0 0 0 2px var(--color-text);border-radius:8px}
+.fig .hit{cursor:crosshair}
 .legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:var(--space-3);font-size:13px;color:var(--color-muted)}
 .legend i{display:inline-block;width:14px;height:3px;border-radius:2px;margin-right:6px;vertical-align:middle}
 table{width:100%;border-collapse:collapse;font-size:14px}
@@ -123,7 +126,7 @@ tbody.click tr{cursor:pointer}tbody.click tr:hover td{background:var(--color-sur
     <div class="card"><h3>Categories</h3><div class="scroll"><table id="catTable"></table></div>
       <ul class="notes"><li>M is men, K (kobiety) is women. 18, 30, 40, 50 and 60 are the starting ages of each band.</li></ul></div>
     <div class="grid2">
-      <div class="card"><h3>Finish times, every finisher</h3><div class="fig sm"><svg id="histAll"></svg></div></div>
+      <div class="card"><h3>Finish times, every finisher</h3><p class="mut" style="margin:0 0 8px;font-size:13px">Hover or tap a bar for the share of runners finished by then.</p><div class="fig sm"><svg id="histAll"></svg></div></div>
       <div class="card"><h3>Fastest per segment</h3><div class="scroll"><table id="segWin"></table></div></div>
     </div>
     <div class="grid2">
@@ -191,17 +194,34 @@ $('#fieldLede').textContent=`Median finish ${fmt(med(F.map(r=>r.fin)))}. Nearly 
 /* charts */
 const NS=s=>s;
 function drawLater(svg,fn){const go=()=>{const W=svg.clientWidth,H=svg.clientHeight;if(W)svg.innerHTML=fn(W,H,W<520)};const ro=new ResizeObserver(go);ro.observe(svg);go();svg._ro=ro}
-function hist(svg,vals,mark,{bin,lo,hi,fmtX,label}){
+function hist(svg,vals,mark,{bin,lo,hi,fmtX,label,tip}){
   drawLater(svg,(W,H,sm)=>{const L=8,Rt=8,T=18,B=24,n=Math.ceil((hi-lo)/bin),c=new Array(n).fill(0);
     vals.forEach(v=>{const i=Math.min(n-1,Math.max(0,Math.floor((v-lo)/bin)));c[i]++});
     const mx=Math.max(...c),bw=(W-L-Rt)/n,mi=mark==null?-1:Math.min(n-1,Math.max(0,Math.floor((mark-lo)/bin)));
-    let s='';c.forEach((v,i)=>{const h=(H-T-B)*v/mx;s+=`<rect x="${(L+i*bw+1).toFixed(1)}" y="${(H-B-h).toFixed(1)}" width="${Math.max(1,bw-2).toFixed(1)}" height="${h.toFixed(1)}" rx="2" fill="${i===mi?'var(--accent)':'var(--ghost)'}"/>`});
+    svg._h={c,L,bw,n,T,B,H,W,mi,total:vals.length};
+    let s='';c.forEach((v,i)=>{const h=(H-T-B)*v/mx;s+=`<rect data-i="${i}" x="${(L+i*bw+1).toFixed(1)}" y="${(H-B-h).toFixed(1)}" width="${Math.max(1,bw-2).toFixed(1)}" height="${h.toFixed(1)}" rx="2" fill="${i===mi?'var(--accent)':'var(--ghost)'}"/>`});
     const step=Math.ceil(n/(sm?4:8));for(let i=0;i<=n;i+=step)s+=`<text x="${(L+i*bw).toFixed(1)}" y="${H-6}" text-anchor="middle">${fmtX(lo+i*bin)}</text>`;
     if(mi>=0){const x=L+(mi+.5)*bw;s+=`<text class="lab" x="${Math.min(W-40,Math.max(40,x)).toFixed(1)}" y="12" text-anchor="middle">${esc(label)}</text>`}
+    if(tip)s+=`<rect class="hit" x="${L}" y="0" width="${(W-L-Rt).toFixed(1)}" height="${H-B}" fill="transparent"/>`;
     return s});
+  if(!tip||svg._tipOn)return;svg._tipOn=true;
+  const box=document.createElement('div');box.className='tip';box.setAttribute('role','status');svg.parentNode.appendChild(box);
+  svg.setAttribute('tabindex','0');svg.setAttribute('aria-label','Finish time histogram. Use the arrow keys to read each bar.');
+  let cur=-1;
+  const show=i=>{const h=svg._h;if(!h)return;i=Math.max(0,Math.min(h.n-1,i));cur=i;
+    let cum=0;for(let k=0;k<=i;k++)cum+=h.c[k];
+    svg.querySelectorAll('rect[data-i]').forEach(r=>{const k=+r.dataset.i;r.setAttribute('fill',k===h.mi?'var(--accent)':k<=i?'var(--accent-2)':'var(--ghost)')});
+    box.innerHTML=`<b>${fmtX(lo+i*bin)} to ${fmtX(lo+(i+1)*bin)}</b><br>${h.c[i]} runner${h.c[i]===1?'':'s'} in this bar<br><b>${(cum/h.total*100).toFixed(1)}%</b> finished by ${fmtX(lo+(i+1)*bin)} <span class="mut">(${cum} of ${h.total})</span>`;
+    box.style.display='block';const bx=h.L+(i+.5)*h.bw,w=box.offsetWidth;box.style.left=Math.max(0,Math.min(h.W-w,bx-w/2))+'px';box.style.top='-8px';box.style.transform='translateY(-100%)'};
+  const hide=()=>{cur=-1;box.style.display='none';const h=svg._h;if(h)svg.querySelectorAll('rect[data-i]').forEach(r=>{const k=+r.dataset.i;r.setAttribute('fill',k===h.mi?'var(--accent)':'var(--ghost)')})};
+  svg.addEventListener('pointermove',e=>{const h=svg._h;if(!h)return;const x=e.clientX-svg.getBoundingClientRect().left;if(x<h.L||x>h.L+h.n*h.bw){hide();return}show(Math.floor((x-h.L)/h.bw))});
+  svg.addEventListener('pointerdown',e=>{const h=svg._h;if(!h)return;const x=e.clientX-svg.getBoundingClientRect().left;show(Math.floor((x-h.L)/h.bw))});
+  svg.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')hide()});
+  svg.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();show(cur<0?(svg._h.mi>=0?svg._h.mi:0):cur+(e.key==='ArrowRight'?1:-1))}else if(e.key==='Escape')hide()});
+  svg.addEventListener('blur',hide);
 }
 const hm=s=>Math.floor(s/3600)+':'+String(Math.floor(s%3600/60)).padStart(2,'0');
-hist($('#histAll'),F.map(r=>r.fin),null,{bin:900,lo:3*3600,hi:10*3600,fmtX:hm});
+hist($('#histAll'),F.map(r=>r.fin),null,{bin:900,lo:3*3600,hi:10*3600,fmtX:hm,tip:true});
 
 /* position trace across gates */
 function trace(svg,r){
@@ -276,7 +296,7 @@ function report(r){
   const med3=a=>[0,1,2].map(i=>med(a.map(o=>o.sp[i]))),top=F.slice(0,Math.ceil(F.length*.1));
   paceSteps($('#pace'),[{v:med3(top),c:'var(--color-faint)',w:2,dash:'4 4'},{v:med3(F),c:'var(--color-muted)',w:2},{v:med3(fc),c:'var(--accent-2)',w:2},{v:r.sp,c:'var(--accent)',w:4}]);
   hist($('#splitHist'),F.map(r=>r.split),r.split,{bin:5,lo:-10,hi:70,fmtX:v=>(v>0?'+':'')+v+'%',label:'You '+pct(r.split)});
-  hist($('#finHist'),F.map(r=>r.fin),r.fin,{bin:900,lo:3*3600,hi:10*3600,fmtX:hm,label:'You '+fmt(r.fin)});
+  hist($('#finHist'),F.map(r=>r.fin),r.fin,{bin:900,lo:3*3600,hi:10*3600,fmtX:hm,label:'You '+fmt(r.fin),tip:true});
 }
 function gateTable(r){
   const ns=g=>R.filter(o=>o.cum[g]!=null&&o.sex===r.sex).length,nc=g=>R.filter(o=>o.cum[g]!=null&&o.cat===r.cat).length;

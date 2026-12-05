@@ -233,10 +233,29 @@ function trace(svg,r){
     G.forEach(k=>{s+=`<line x1="${x(k).toFixed(1)}" x2="${x(k).toFixed(1)}" y1="${T}" y2="${H-B}" stroke="var(--color-hair)" stroke-dasharray="3 4"/><text x="${x(k).toFixed(1)}" y="${H-8}" text-anchor="middle">${k} km</text>`});
     const ticks=5;for(let i=0;i<=ticks;i++){const p=Math.round(lo+(hi-lo)*i/ticks);s+=`<text x="${L-8}" y="${(y(p)+4).toFixed(1)}" text-anchor="end">${p}</text>`}
     const path=o=>o.gr.map((p,i)=>p&&`${x(G[i]).toFixed(1)},${y(p).toFixed(1)}`).filter(Boolean).join(' ');
-    ghosts.forEach(o=>{s+=`<polyline points="${path(o)}" fill="none" stroke="var(--ghost)" stroke-width="2"/>`});
+    ghosts.forEach(o=>{s+=`<polyline class="vis" data-bib="${o.bib}" points="${path(o)}" fill="none" stroke="var(--ghost)" stroke-width="2"/>`});
     s+=`<polyline points="${path(r)}" fill="none" stroke="var(--accent)" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>`;
+    [...ghosts,r].forEach(o=>{s+=`<polyline class="hitl" data-bib="${o.bib}" points="${path(o)}" fill="none" stroke="transparent" stroke-width="16" stroke-linejoin="round" style="pointer-events:stroke;cursor:pointer"/>`});
     r.gr.forEach((p,i)=>{if(!p)return;s+=`<circle cx="${x(G[i]).toFixed(1)}" cy="${y(p).toFixed(1)}" r="5.5" fill="var(--color-surface)" stroke="var(--accent)" stroke-width="3"/><text class="lab" x="${(x(G[i])+10).toFixed(1)}" y="${(y(p)-8).toFixed(1)}">${ord(p)}</text>`});
     return s});
+  const box=document.createElement('div');box.className='tip';svg.parentNode.appendChild(box);let on=null;
+  const gates=o=>G.map((k,i)=>o.gr[i]?`${k} km: <b>${ord(o.gr[i])}</b>`:'').filter(Boolean).join(' · ');
+  const show=(o,e)=>{on=o;svg.querySelectorAll('.vis').forEach(v=>{const m=+v.dataset.bib===o.bib;v.setAttribute('stroke',m?'var(--color-text)':'var(--ghost)');v.setAttribute('stroke-width',m?3:2)});
+    const d=o.fin!=null&&r.fin!=null&&o!==r?(o.fin<r.fin?`${fmtGap(r.fin-o.fin)} ahead of ${esc(r.first)}`:`${fmtGap(o.fin-r.fin)} behind ${esc(r.first)}`):'';
+    box.innerHTML=`<b>${esc(o.name)}</b> <span class="mut">${esc(o.cat)} · bib ${o.bib}</span><br>${o.pl?`Finished ${ord(o.pl)} in ${fmt(o.fin)}`:esc(o.st)}${d?` <span class="mut">(${d})</span>`:''}<br>${gates(o)}${o!==r?'<br><span class="mut">Click the line to open their report</span>':''}`;
+    box.style.display='block';const fr=svg.getBoundingClientRect(),w=box.offsetWidth,px=e.clientX-fr.left,py=e.clientY-fr.top;
+    box.style.left=Math.max(0,Math.min(fr.width-w,px-w/2))+'px';box.style.top=Math.max(0,py-14)+'px';box.style.transform='translateY(-100%)'};
+  const hide=()=>{on=null;box.style.display='none';svg.querySelectorAll('.vis').forEach(v=>{v.setAttribute('stroke','var(--ghost)');v.setAttribute('stroke-width',2)})};
+  const nearest=e=>{const fr=svg.getBoundingClientRect(),px=e.clientX-fr.left,py=e.clientY-fr.top;let best=null,bd=12;
+    svg.querySelectorAll('.hitl').forEach(h=>{const p=h.getAttribute('points').split(' ').map(q=>q.split(',').map(Number));
+      for(let i=1;i<p.length;i++){const[x1,y1]=p[i-1],[x2,y2]=p[i],dx=x2-x1,dy=y2-y1,u=Math.max(0,Math.min(1,((px-x1)*dx+(py-y1)*dy)/(dx*dx+dy*dy||1))),d=Math.hypot(px-x1-u*dx,py-y1-u*dy);
+        if(d<bd||(d===bd&&+h.dataset.bib===r.bib)){bd=d;best=+h.dataset.bib}}});return best==null?null:byBib.get(best)};
+  svg.addEventListener('pointermove',e=>{const o=nearest(e);if(o)show(o,e);else if(e.pointerType==='mouse')hide()});
+  svg.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')hide()});
+  svg.addEventListener('click',e=>{const o=nearest(e);if(!o){hide();return}e.stopPropagation();
+    if(o===r){show(o,e);return}
+    if(e.pointerType==='touch'&&on!==o){show(o,e);return}
+    select(o,true)});
 }
 /* pace steps per segment */
 function paceSteps(svg,series){
@@ -273,7 +292,7 @@ function report(r){
   /* gaps */
   const prev=F[r.pl-2],next=F[r.pl],catW=fc[0],sexW=fs[0],pod=fc[2];
   const gapRow=(lab,o,sign)=>o&&o!==r?`<tr><td>${lab}</td><td><a href="#bib${o.bib}">${esc(o.name)}</a></td><td class="n">${sign}${fmtGap(Math.abs(r.fin-o.fin))}</td></tr>`:'';
-  h+=`<div class="grid2"><div class="card"><h3>Position at each timing gate</h3><p class="mut" style="margin:0;font-size:13px">Overall position on cumulative time. Faint lines are the runners who finished within four places.</p><div class="fig"><svg id="trace"></svg></div>${gateTable(r)}</div>`;
+  h+=`<div class="grid2"><div class="card"><h3>Position at each timing gate</h3><p class="mut" style="margin:0;font-size:13px">Overall position on cumulative time, first place at the top. The bold line is ${esc(r.first)}. The thin lines are the four runners who finished just ahead and the four just behind: hover or tap one to see who it is.</p><div class="fig"><svg id="trace"></svg></div>${gateTable(r)}</div>`;
   h+=`<div class="card"><h3>Pace by segment</h3><p class="mut" style="margin:0;font-size:13px">Minutes per km on each timed stretch. Faster sits higher.</p><div class="fig"><svg id="pace"></svg></div><div class="legend"><span><i style="background:var(--accent)"></i>${esc(r.first)}</span><span><i style="background:var(--color-muted)"></i>Field median</span><span><i style="background:var(--accent-2)"></i>${esc(r.cat)} median</span><span><i style="background:var(--color-faint)"></i>Top 10%</span></div>${segTable(r,fc)}</div></div>`;
   /* split */
   const mf=med(F.map(o=>o.fade)),fadeTxt=(r.fade<1?`ran the last 9.9 km faster per km than the first 22.5 km`:`ran the last 9.9 km ${((r.fade-1)*100).toFixed(0)}% slower per km than the first 22.5 km`)+` (field median ${((mf-1)*100).toFixed(0)}% slower; the closing stretch is slow for everyone)`;

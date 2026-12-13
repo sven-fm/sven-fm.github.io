@@ -12,6 +12,11 @@
       "permanent": false
     },
     {
+      "source": "/prototypes/umg",
+      "destination": "/prototypes/umg/",
+      "permanent": false
+    },
+    {
       "source": "/zellerfeld/",
       "destination": "/zellerfeld",
       "permanent": false
